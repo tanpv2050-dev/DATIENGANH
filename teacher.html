@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>STEM-CLIL – Cổng Giáo viên</title>
+<meta name="description" content="Cổng giáo viên STEM-CLIL: quản lý lớp, tải giáo án Word, chuẩn 25–30% tiếng Anh, xuất PowerPoint.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<nav class="portalnav" aria-label="Cổng truy cập"><a href="index.html">Học sinh</a><a href="teacher.html" aria-current="page">Giáo viên</a><a href="admin.html">Quản trị</a></nav>
+<main>
+
+<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap">
+  <div>
+    <h1>STEM-CLIL · Cổng Giáo viên</h1>
+    <p class="mute">Lấy <b>Content First</b> làm trọng tâm, tích hợp hợp lý <b>25% – 30% tiếng Anh</b> (từ vựng chuyên ngành, khung câu giao tiếp &amp; bài tập thực hành) vào học liệu điện tử và bài giảng trình chiếu.</p>
+  </div>
+  <div style="display:flex;gap:8px;align-items:center;padding-top:6px">
+    <button class="teal" id="openLoginModalBtn">🔐 Đăng nhập Giáo viên</button>
+  </div>
+</div>
+
+
+
+<div class="row">
+  <label>Giọng đọc tiếng Anh
+    <select id="voice">
+      <option value="en-US">American English (Anh – Mỹ)</option>
+      <option value="en-GB">British English (Anh – Anh)</option>
+    </select>
+  </label>
+  <label>Tốc độ đọc
+    <select id="rate">
+      <option value="1">1.0x – Bình thường</option>
+      <option value="0.8">0.8x – Hơi chậm</option>
+      <option value="0.65">0.65x – Chậm (Luyện phát âm)</option>
+    </select>
+  </label>
+</div>
+<p class="mute">Mẹo: Chạm vào bất kỳ từ tiếng Anh có gạch chấm để nghe phát âm; bôi đen cả cụm từ để hiện nút <b>“🔊 Nghe đoạn đã chọn”</b>.</p>
+
+<section id="teacherSection">
+  <h2>Cổng Đăng nhập &amp; Quản trị Giáo viên theo Môn học <span id="connStatus" class="badge"><span class="conn-dot" id="connDot"></span><span id="connText">Chế độ cục bộ</span></span></h2>
+  <p class="mute">Mỗi tài khoản giáo viên gắn với <b>một môn giảng dạy</b> (VD: Hóa học, Toán, Vật lí, Sinh học, Tin học) và chỉ có thể đăng/cập nhật học liệu đúng môn mình phụ trách.</p>
+  <details id="teacherDetails" open>
+    <summary><b>Mở / thu gọn bảng điều khiển &amp; kết nối Google Apps Script</b></summary>
+
+    <!-- Cấu hình kết nối GitHub Pages <-> Google Apps Script -->
+    <div class="card-mini" style="margin:12px 0">
+      <b>Kết nối đồng bộ dữ liệu trực tuyến (GitHub Pages ↔ Google Apps Script)</b>
+      <p class="mute">Để học sinh ở thiết bị khác truy cập được lớp học bằng Mã lớp / Mã học sinh, hãy dán URL Web App (<code>/exec</code>) từ Google Apps Script vào ô dưới đây (hoặc gắn sẵn trong biến <code>DEFAULT_API_URL</code> của file <code>index.html</code> trước khi đẩy lên GitHub).</p>
+      <div class="row">
+        <label>URL Web App Google Apps Script (kết thúc bằng /exec)
+          <input id="apiUrlInput" placeholder="https://script.google.com/macros/s/.../exec">
+        </label>
+        <div style="flex:0 0 auto;display:flex;gap:6px">
+          <button class="sm teal" id="saveApiBtn">Lưu &amp; Kiểm tra kết nối</button>
+          <button class="sm" id="clearApiBtn">Dùng cục bộ</button>
+        </div>
+      </div>
+      <p id="apiMsg" class="mute" style="margin-top:6px"></p>
+    </div>
+
+    <!-- Form Đăng nhập giáo viên (Tài khoản do Quản trị nhà trường cấp theo Môn + Lớp) -->
+    <div id="tlog">
+      <div class="row">
+        <label>Email giáo viên
+          <input id="em" type="email" placeholder="giaovien@chuyenlequydondb.edu.vn" autocomplete="username">
+        </label>
+        <label>Mật khẩu
+          <input id="pw" type="password" autocomplete="current-password">
+        </label>
+      </div>
+      <p style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">
+        <button class="go" id="bin">Đăng nhập Trang Quản trị Giáo viên</button>
+      </p>
+    </div>
+
+    <!-- Bảng điều khiển sau khi giáo viên đăng nhập -->
+    <div id="tpan" hidden>
+      <div class="out" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+        <div>
+          <b>Không gian môn học:</b> <span id="profSub" class="badge ok"></span> ·
+          <b>Giáo viên:</b> <span id="profEmail"></span> ·
+          <b>Lớp phụ trách:</b> <span id="profCls"></span>
+        </div>
+        <button class="sm" id="bout">Đăng xuất</button>
+      </div>
+      <div class="score" id="subSpaceStats" style="margin-top:10px"></div>
+
+      <details style="margin-top:12px">
+        <summary><b>Quản trị nhà trường: Tạo / cấp tài khoản Giáo viên theo Môn + Lớp</b></summary>
+        <div class="card-mini" style="margin-top:8px">
+          <div class="row">
+            <label>Email giáo viên mới
+              <input id="admEm" type="email" placeholder="thayco.mon@chuyenlequydondb.edu.vn">
+            </label>
+            <label>Mật khẩu khởi tạo (tối thiểu 8 ký tự)
+              <input id="admPw" type="password" placeholder="Nhập mật khẩu khởi tạo">
+            </label>
+          </div>
+          <div class="row" style="margin-top:8px">
+            <label>Môn giảng dạy
+              <select id="regSub"></select>
+            </label>
+            <label>Các lớp phụ trách (VD: 11H1, 11H2)
+              <input id="regCls" placeholder="11H1, 11H2">
+            </label>
+            <label>Mã xác thực nhà trường (nếu có)
+              <input id="rk" placeholder="REG_KEY">
+            </label>
+          </div>
+          <p style="margin-top:10px">
+            <button class="teal" id="breg">+ Tạo tài khoản Giáo viên (Môn + Lớp)</button>
+          </p>
+        </div>
+      </details>
+
+      <h3>Quản lý Lớp học &amp; Danh sách Mã học sinh</h3>
+      <div class="row">
+        <label>Tên lớp hiển thị
+          <input id="cn" placeholder="VD: Lớp 11H1 – Chuyên Hóa">
+        </label>
+        <label>Mã lớp (tùy chọn, VD: 11H1)
+          <input id="ccode" maxlength="15" placeholder="Để trống sẽ tự tạo mã 6 ký tự">
+        </label>
+        <label>Môn học của lớp
+          <select id="csub"></select>
+        </label>
+      </div>
+      <label style="margin-top:8px">Danh sách Mã học sinh / SBD được phép vào lớp (cách nhau bởi dấu phẩy hoặc xuống dòng; học sinh có thể nhập Mã lớp hoặc Mã HS riêng)
+        <textarea id="cstu" rows="2" placeholder="VD: 11H1-01, 11H1-02, 11H1-03, 11H1-04, 11H1-05"></textarea>
+      </label>
+      <p style="margin-top:8px"><button class="teal" id="bcls">+ Tạo lớp quản trị</button></p>
+      <div class="scroll"><table id="tcls"></table></div>
+
+      <h3>Đăng học liệu điện tử thủ công hoặc từ Xưởng giáo án</h3>
+      <div class="row">
+        <label>Chọn lớp nhận bài
+          <select id="lcls"></select>
+        </label>
+        <label>Môn học
+          <select id="lsub"></select>
+        </label>
+      </div>
+      <label>Tiêu đề bài học
+        <input id="lti" placeholder="VD: Lesson 21. Phenol – Tính chất hóa học & Từ vựng">
+      </label>
+      <label>Nội dung bài học song ngữ / Khung câu (mỗi đoạn một dòng)
+        <textarea id="ltx" rows="4"></textarea>
+      </label>
+      <label>Danh sách từ mới (mỗi dòng: <code>từ tiếng Anh | nghĩa tiếng Việt | định nghĩa/ví dụ</code>)
+        <textarea id="lvo" rows="4"></textarea>
+      </label>
+      <p style="margin-top:8px"><button class="go" id="bles">Lưu học liệu vào lớp</button></p>
+
+      <h3>Danh sách học liệu đã xuất bản</h3>
+      <div class="scroll"><table id="tles"></table></div>
+    </div>
+    <p id="tmsg" class="mute" aria-live="polite" style="margin-top:8px"></p>
+  </details>
+</section><div id="teacherWork" hidden>
+<!-- 3. XƯỞNG GIÁO ÁN WORD -> ĐO TỶ LỆ 25-30% -> XUẤT PPTX -->
+<section id="studio">
+  <h2>Xưởng giáo án số: Tải Word (.docx) → Tính chuẩn 25–30% Tiếng Anh → Xuất PPTX</h2>
+  <p class="mute">Tải tệp giáo án Word (<code>.docx</code>). Trình duyệt tự động bóc tách trực tiếp trên máy (bảo mật tuyệt đối), tính tỷ lệ từ vựng/nội dung tiếng Anh (mục tiêu <b>25% – 30%</b>), đề xuất từ mới kèm bài tập và xuất file PowerPoint (<code>.pptx</code>) dạy trực tiếp trên lớp.</p>
+
+  <div class="row">
+    <label>Bước 1: Chọn file giáo án Word (.docx)
+      <input type="file" id="docx" accept=".docx">
+    </label>
+    <label id="unitWrap" hidden>Bước 2: Chọn bài / chủ đề trong giáo án
+      <select id="unit"></select>
+    </label>
+  </div>
+  <p style="margin-top:10px">
+    <button class="go" id="bsel" hidden>Phân tích &amp; Đề xuất chuẩn 25–30% Tiếng Anh</button>
+  </p>
+
+  <div id="pick" class="out" hidden></div>
+
+  <p id="pbtn" hidden style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+    <button class="teal" id="bauto">⚖️ Tự động cân chỉnh về 25–30% Tiếng Anh</button>
+    <button class="go" id="bshow">🖥️ Trình chiếu trực tiếp trên lớp</button>
+    <button class="teal" id="bppt">📥 Xuất file PowerPoint (.pptx)</button>
+    <button id="bsave">☁️ Lưu học liệu vào lớp</button>
+  </p>
+  <p id="smsg" class="mute" aria-live="polite"></p>
+</section>
+<div id="pres" hidden></div>
+
+<!-- 4. KHU VỰC QUẢN TRỊ GIÁO VIÊN (THEO MÔN + LỚP) & CẤU HÌNH APPS SCRIPT -->
+<!-- TIỆN ÍCH KHÔNG GIAN LỚP HỌC (BẤM GIỜ HOẠT ĐỘNG · GỌI TÊN/MÃ HS · NHIỆM VỤ LỚP) -->
+<section id="classroomTools">
+  <h2>Tiện ích không gian lớp học <span class="badge">Hỗ trợ tiết dạy CLIL</span></h2>
+  <p class="mute">Bộ công cụ nhanh giúp giáo viên điều phối thảo luận nhóm, luyện nói song ngữ và giao nhiệm vụ trực tiếp trên màn hình lớp.</p>
+  <div class="class-tools-grid">
+    <!-- Công cụ 1: Đồng hồ bấm giờ hoạt động lớp -->
+    <div class="tool-card">
+      <b>⏱️ Đồng hồ hoạt động (Timer)</b>
+      <div class="timer-readout" id="timerDisplay">05:00</div>
+      <div class="row" style="gap:6px">
+        <button class="sm" data-preset="180">3 phút (Từ vựng)</button>
+        <button class="sm" data-preset="300">5 phút (Thảo luận)</button>
+        <button class="sm" data-preset="600">10 phút (Bài tập)</button>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+        <button class="sm teal" id="timerStartBtn">▶ Bắt đầu</button>
+        <button class="sm" id="timerPauseBtn">⏸ Tạm dừng</button>
+        <button class="sm" id="timerResetBtn">↺ Đặt lại</button>
+      </div>
+    </div>
+
+    <!-- Công cụ 2: Gọi ngẫu nhiên Học sinh / Nhóm / Câu hỏi -->
+    <div class="tool-card">
+      <b>🎲 Gọi tên / Mã HS / Câu hỏi ngẫu nhiên</b>
+      <div class="pick-box" id="randomPickOut">Nhấn “Gọi ngẫu nhiên” để chọn</div>
+      <div class="row" style="gap:6px">
+        <label style="font-size:.82rem">Danh sách mã HS / nhóm (phẩy)
+          <input id="poolInput" value="11H1-01, 11H1-05, 11H1-12, Nhóm 1, Nhóm 2, Nhóm 3, Nhóm 4">
+        </label>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+        <button class="sm go" id="pickStudentBtn">🎯 Gọi HS / Nhóm</button>
+        <button class="sm teal" id="pickPromptBtn">💬 Khung câu hỏi CLIL</button>
+      </div>
+    </div>
+
+    <!-- Công cụ 3: Bảng nhiệm vụ & ghi chú trên lớp -->
+    <div class="tool-card">
+      <b>📌 Nhiệm vụ &amp; dặn dò trên lớp</b>
+      <div style="display:flex;gap:6px">
+        <input id="taskInput" placeholder="VD: Trình bày 2 câu dùng từ 'catalyst'">
+        <button class="sm teal" id="addTaskBtn">+</button>
+      </div>
+      <div id="taskList" style="display:flex;flex-direction:column;gap:6px;max-height:145px;overflow:auto"></div>
+    </div>
+  </div>
+
+  <!-- HOẠT ĐỘNG NHÓM TRÊN LỚP -->
+  <div class="tool-card" style="margin-top:12px">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+      <b>👥 Hoạt động nhóm &amp; Chia nhóm nhanh</b>
+      <div class="row" style="gap:6px;margin:0;align-items:center">
+        <label style="flex:0 0 auto;font-size:.82rem">Số nhóm
+          <select id="groupCountSel" style="width:auto;padding:4px 8px">
+            <option value="2">2 nhóm</option>
+            <option value="3">3 nhóm</option>
+            <option value="4" selected>4 nhóm</option>
+            <option value="5">5 nhóm</option>
+            <option value="6">6 nhóm</option>
+          </select>
+        </label>
+        <button class="sm teal" id="shuffleGroupsBtn">🔀 Chia nhóm ngẫu nhiên</button>
+        <button class="sm teal" id="exportGroupsCsvBtn">📥 Xuất Điểm nhóm (.csv)</button>
+        <button class="sm" id="resetGroupPtsBtn">↺ Đặt lại điểm nhóm</button>
+      </div>
+    </div>
+    <p class="mute" style="margin:2px 0">Tự động chia danh sách mã HS/thành viên ở ô bên trên thành các nhóm, gán nhiệm vụ thảo luận và cộng điểm nhanh ngay trên lớp.</p>
+    <div class="grp-grid" id="groupsBoard"></div>
+  </div>
+
+  <!-- NHẬT KÝ ĐIỆN TỬ HỌC TẬP CỦA HỌC SINH -->
+  <div class="tool-card" style="margin-top:12px">
+    <b>📓 Nhật ký điện tử học tập của học sinh (CLIL Learning Journal)</b>
+    <p class="mute" style="margin:2px 0">Học sinh (hoặc giáo viên ghi nhận nhanh trên lớp) lưu lại kiến thức cốt lõi đã hiểu, thuật ngữ tiếng Anh ấn tượng và điều còn băn khoăn sau tiết học.</p>
+    <div class="row" style="gap:8px">
+      <label style="flex:1 1 140px">Mã HS / Tên / Nhóm
+        <input id="jStuCode" placeholder="VD: 11H1-05 hoặc Nhóm 2">
+      </label>
+      <label style="flex:1 1 150px">Mức độ tự đánh giá
+        <select id="jMood">
+          <option value="Vững kiến thức &amp; thuật ngữ">🌟 Vững kiến thức &amp; thuật ngữ</option>
+          <option value="Hiểu bài, cần ôn thêm từ">👍 Hiểu bài, cần ôn thêm từ</option>
+          <option value="Cần giáo viên hỗ trợ thêm">💡 Cần giáo viên hỗ trợ thêm</option>
+        </select>
+      </label>
+    </div>
+    <label style="margin-top:6px">Điều em nắm được &amp; thuật ngữ tiếng Anh sử dụng hôm nay
+      <textarea id="jLearned" rows="2" placeholder="VD: Hiểu cân bằng hóa học (chemical equilibrium) và vai trò chất xúc tác (catalyst)..."></textarea>
+    </label>
+    <label style="margin-top:6px">Câu hỏi / Điều em muốn làm rõ thêm (tùy chọn)
+      <input id="jQuestion" placeholder="VD: Khi nào cân bằng chuyển dịch theo chiều thuận?">
+    </label>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+      <button class="sm go" id="saveJournalBtn">💾 Lưu vào Nhật ký điện tử</button>
+      <button class="sm teal" id="exportJournalCsvBtn">📥 Xuất Nhật ký (.csv)</button>
+      <button class="sm" id="exportJournalTxtBtn">📄 Xuất Báo cáo (.txt)</button>
+      <button class="sm" id="clearJournalBtn">🗑️ Xóa nhật ký hiện tại</button>
+    </div>
+    <div class="journal-list" id="journalList"></div>
+  </div>
+
+</section>
+
+</div>
+<div class="login-backdrop" id="loginModal" hidden role="dialog" aria-modal="true" aria-labelledby="loginModalTitle">
+  <div class="login-card">
+    <div class="login-head">
+      <div>
+        <span class="badge">Cổng Chuyên Môn Giáo Viên</span>
+        <h3 id="loginModalTitle" style="margin-top:6px">Đăng nhập Hệ thống STEM-CLIL</h3>
+      </div>
+      <button class="sm" id="closeLoginModalBtn" aria-label="Đóng">✕</button>
+    </div>
+    <p class="mute" style="margin-bottom:12px">Dành cho giáo viên bộ môn quản lý học liệu, mã lớp và danh sách học sinh của môn mình phụ trách.</p>
+
+    <label>Email giáo viên
+      <input id="m_em" type="email" placeholder="giaovien@chuyenlequydondb.edu.vn" autocomplete="username">
+    </label>
+    <label style="display:block;margin-top:10px">Mật khẩu
+      <input id="m_pw" type="password" autocomplete="current-password">
+    </label>
+    <p class="mute" style="margin-top:8px">Tài khoản đăng nhập theo <b>Môn học + Lớp phụ trách</b> do Quản trị nhà trường cấp.</p>
+
+    <div style="margin-top:16px;display:flex;gap:8px;justify-content:flex-end">
+      <button id="m_submitBtn" class="go" style="width:100%">Đăng nhập Trang Quản trị</button>
+    </div>
+    <p id="m_msg" class="mute" aria-live="polite" style="margin-top:10px"></p>
+  </div>
+</div>
+
+
+<button id="selbtn" hidden>🔊 Nghe đoạn đã chọn</button>
+</main>
+<script src="assets/config.js"></script>
+<script src="assets/common.js"></script>
+<script src="assets/teacher.js"></script>
+</body>
+</html>

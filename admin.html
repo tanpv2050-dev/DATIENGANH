@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>STEM-CLIL – Cổng Quản trị</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<nav class="portalnav" aria-label="Cổng truy cập"><a href="index.html">Học sinh</a><a href="teacher.html">Giáo viên</a><a href="admin.html" aria-current="page">Quản trị</a></nav>
+<main>
+<h1>STEM-CLIL · Cổng Quản trị</h1>
+<p class="mute">Dành cho quản trị viên nhà trường: cấp, đặt lại mật khẩu và xóa tài khoản giáo viên; theo dõi số lớp và bài học.</p>
+<section id="aLogin">
+<h2>Đăng nhập quản trị</h2>
+<div class="row"><label>Email quản trị<input id="aem" type="email" autocomplete="username"></label><label>Mật khẩu<input id="apw" type="password" autocomplete="current-password"></label></div>
+<p><button class="go" id="aGo">Đăng nhập</button> <span id="aMsg" class="mute" aria-live="polite"></span></p>
+<details><summary>Kết nối Google Apps Script</summary>
+<label>URL Web App (/exec)<input id="aApi" placeholder="https://script.google.com/macros/s/.../exec"></label>
+<p><button id="aSaveApi">Lưu URL trên trình duyệt này</button> <span id="aApiMsg" class="mute"></span></p>
+<p class="mute">Nên đặt URL trong <code>assets/config.js</code> để mọi thiết bị dùng chung.</p></details>
+</section>
+<div id="aDash" hidden>
+<section><h2>Tổng quan</h2><div class="kpi" id="aKpi"></div></section>
+<section><h2>Cấp tài khoản giáo viên</h2>
+<div class="row"><label>Email giáo viên<input id="ae" type="email"></label><label>Mật khẩu tạm (từ 8 ký tự)<input id="ap"></label></div>
+<div class="row"><label>Môn phụ trách<select id="as"></select></label><label>Lớp phụ trách (cách nhau dấu phẩy)<input id="ac" placeholder="11H1, 11H2"></label></div>
+<p><button id="agen">Tạo mật khẩu ngẫu nhiên</button> <button class="go" id="aset">Tạo tài khoản / đặt lại mật khẩu</button></p>
+<p id="amsg" class="mute" aria-live="polite"></p></section>
+<section><h2>Danh sách giáo viên</h2><div class="scroll"><table id="atb"></table></div></section>
+<section><h2>Lớp học</h2><div class="scroll"><table id="actb"></table></div></section>
+<p><button id="aout">Đăng xuất</button></p>
+</div>
+</main>
+<button id="selbtn" hidden>🔊</button>
+<script src="assets/config.js"></script>
+<script src="assets/common.js"></script>
+<script src="assets/admin.js"></script>
+</body>
+</html>
