@@ -112,7 +112,7 @@ summary{cursor:pointer;padding:4px 0;user-select:none}
 <!-- 1. CỔNG HỌC SINH (KHÔNG CẦN TÀI KHOẢN) -->
 <section id="studentPortal">
   <h2>1. Cổng vào học cho Học sinh <span class="badge ok">Không cần tài khoản</span></h2>
-  <p class="mute">Học sinh chỉ cần nhập <b>Mã lớp</b> (VD: <code>11H1</code>) hoặc <b>Mã học sinh / SBD</b> (VD: <code>11H1-05</code>) do giáo viên cung cấp để mở học liệu điện tử của lớp.</p>
+  <p class="mute">Học sinh chỉ cần nhập <b>Mã lớp</b> (VD: <code>11H1</code>) hoặc <b>Mã học sinh / SBD</b> (VD: <code>11H1-05</code> hoặc mã HS có trong danh sách lớp) để mở học liệu của lớp.</p>
   <div class="row">
     <label>Mã lớp hoặc Mã học sinh
       <input id="code" maxlength="20" placeholder="Nhập mã lớp (VD: 11H1) hoặc mã học sinh (VD: 11H1-05)" autocomplete="off">
@@ -167,8 +167,10 @@ summary{cursor:pointer;padding:4px 0;user-select:none}
 
 <!-- 4. KHU VỰC QUẢN TRỊ GIÁO VIÊN (THEO MÔN + LỚP) & CẤU HÌNH APPS SCRIPT -->
 <section id="teacherSection">
-  <details id="teacherDetails">
-    <summary><b>4. Khu vực Quản trị Giáo viên (Theo Môn + Lớp) &amp; Kết nối Google Apps Script</b> <span id="connStatus" class="badge"><span class="conn-dot" id="connDot"></span><span id="connText">Chế độ cục bộ</span></span></summary>
+  <h2>4. Cổng Đăng nhập &amp; Quản trị Giáo viên theo Môn học <span id="connStatus" class="badge"><span class="conn-dot" id="connDot"></span><span id="connText">Chế độ cục bộ</span></span></h2>
+  <p class="mute">Mỗi tài khoản giáo viên gắn với <b>một môn giảng dạy</b> (VD: Hóa học, Toán, Vật lí, Sinh học, Tin học) và chỉ có thể đăng/cập nhật học liệu đúng môn mình phụ trách.</p>
+  <details id="teacherDetails" open>
+    <summary><b>Mở / thu gọn bảng điều khiển &amp; kết nối Google Apps Script</b></summary>
 
     <!-- Cấu hình kết nối GitHub Pages <-> Google Apps Script -->
     <div class="card-mini" style="margin:12px 0">
@@ -176,7 +178,7 @@ summary{cursor:pointer;padding:4px 0;user-select:none}
       <p class="mute">Để học sinh ở thiết bị khác truy cập được lớp học bằng Mã lớp / Mã học sinh, hãy dán URL Web App (<code>/exec</code>) từ Google Apps Script vào ô dưới đây (hoặc gắn sẵn trong biến <code>DEFAULT_API_URL</code> của file <code>index.html</code> trước khi đẩy lên GitHub).</p>
       <div class="row">
         <label>URL Web App Google Apps Script (kết thúc bằng /exec)
-          <input id="apiUrlInput" placeholder="https://script.google.com/macros/s/AKfycbzjn4DnMhk9LVFbvkW6ti95Yg8mRfh7fv1rfaIPwg809fRPfE9U7SxZAN7Xy5KjHtfN/exec">
+          <input id="apiUrlInput" placeholder="https://script.google.com/macros/s/.../exec">
         </label>
         <div style="flex:0 0 auto;display:flex;gap:6px">
           <button class="sm teal" id="saveApiBtn">Lưu &amp; Kiểm tra kết nối</button>
@@ -362,6 +364,30 @@ const SUBJECT_DATA = {
       ["database", "cơ sở dữ liệu", "/ˈdeɪtəbeɪs/", "An organized collection of structured data stored electronically.", "School attendance records are stored in a relational database."],
       ["array", "mảng", "/əˈreɪ/", "A contiguous data structure storing elements of the same type.", "Array indexing starts at zero in C++ and Python."],
       ["machine learning", "học máy", "/məˈʃiːn ˈlɜːnɪŋ/", "A branch of AI where systems learn patterns from training data.", "Machine learning models can classify medical images."]
+    ]
+  },
+  "Công nghệ": {
+    en: "Technology",
+    topic: ["Electrical circuits and sensors", "Robotics and automation", "Design and prototyping", "Sustainable engineering"],
+    t: [
+      ["circuit", "mạch điện", "/ˈsɜːkɪt/", "A closed path along which electric current flows.", "The lamp lights up when the circuit is closed."],
+      ["sensor", "cảm biến", "/ˈsensər/", "A device that detects physical changes in the environment and sends signals.", "A light sensor turns on the street lamp at night."],
+      ["robot", "rô-bốt", "/ˈrəʊbɒt/", "A programmable machine capable of carrying out complex actions automatically.", "The robot follows a black line using infrared sensors."],
+      ["prototype", "bản mẫu", "/ˈprəʊtətaɪp/", "An early model or sample built to test a concept or engineering design.", "We tested the prototype before mass production."],
+      ["actuator", "cơ cấu chấp hành", "/ˈæktʃueɪtər/", "A component that converts energy into mechanical motion.", "A servo motor acts as an actuator in the robotic arm."],
+      ["microcontroller", "vi điều khiển", "/ˌmaɪkrəʊkənˈtrəʊlər/", "A compact integrated circuit designed to govern a specific operation in an embedded system.", "The microcontroller reads sensor data and controls the motor."]
+    ]
+  },
+  "Ngữ văn": {
+    en: "Literature",
+    topic: ["Narrative structure and point of view", "Figurative language and imagery", "Theme and characterization", "Argumentative and analytical writing"],
+    t: [
+      ["theme", "chủ đề", "/θiːm/", "The central idea, message, or underlying meaning of a literary work.", "The theme of the story is sacrifice and resilience."],
+      ["character", "nhân vật", "/ˈkærəktər/", "A person, figure, or entity represented in a narrative or drama.", "The main character undergoes a major change by the end."],
+      ["metaphor", "ẩn dụ", "/ˈmetəfɔːr/", "A figure of speech that directly compares two unrelated things without using 'like' or 'as'.", "“Time is a thief” is a common metaphor."],
+      ["narrator", "người kể chuyện", "/nəˈreɪtər/", "The voice or perspective through which a story is told.", "The first-person narrator shares personal reflections."],
+      ["imagery", "hình ảnh gợi tả", "/ˈɪmɪdʒəri/", "Visually descriptive or figurative language that appeals to the senses.", "The poem uses vivid imagery of autumn leaves."],
+      ["symbolism", "biểu tượng", "/ˈsɪmbəlɪzəm/", "The use of symbols to represent deeper ideas or qualities beyond their literal meaning.", "The lotus flower carries rich symbolism in Vietnamese culture."]
     ]
   }
 };
@@ -1496,9 +1522,14 @@ $("bsave").onclick = async () => {
     };
   }).filter(ex => ex.opts.length >= 2);
 
+  const lockedSub = (teacherProfile && teacherProfile.subject) || currentSub;
+  if (teacherProfile && teacherProfile.subject && currentSub !== teacherProfile.subject) {
+    $("smsg").innerHTML = `<span style="color:var(--bad)">Tài khoản của bạn thuộc môn <b>${esc(teacherProfile.subject)}</b>, không thể lưu bài của môn <b>${esc(currentSub)}</b>.</span>`;
+    return;
+  }
   const lessonPayload = {
     code: targetClass,
-    subject: $("lsub").value || (teacherProfile && teacherProfile.subject) || currentSub,
+    subject: lockedSub,
     title: `${currentUnit.title} [EN: ${ratioPct}]`,
     text: [...currentUnit.O.slice(0, 3), ...fSel, ...tSel.flatMap(t => t.it.slice(0, 4))].join("\n"),
     vocab: vSel.map(v => [v.en, v.vi, v.df || ""].join("|")).join("\n")
@@ -1685,12 +1716,18 @@ $("bles").onclick = async () => {
   const title = $("lti").value.trim();
   const text = $("ltx").value.trim();
   const vocab = $("lvo").value.trim();
+  const allowedSub = (teacherProfile && teacherProfile.subject) || $("lsub").value;
+  const chosenSub = $("lsub").value;
   if (!code || !title || !text) {
     $("tmsg").textContent = "Cần chọn lớp, nhập tiêu đề và nội dung học liệu.";
     return;
   }
+  if (teacherProfile && teacherProfile.subject && chosenSub !== teacherProfile.subject) {
+    $("tmsg").innerHTML = `<span style="color:var(--bad)">Chỉ giáo viên môn <b>${esc(teacherProfile.subject)}</b> mới được cập nhật học liệu cho môn này.</span>`;
+    return;
+  }
   const r = await callApi("saveLesson", {
-    l: { code, subject: $("lsub").value, title, text, vocab, exercises: "[]", enRatio: "Thủ công" }
+    l: { code, subject: allowedSub, title, text, vocab, exercises: "[]", enRatio: "Thủ công" }
   });
   if (r.err) {
     $("tmsg").innerHTML = `<span style="color:var(--bad)">${esc(r.err)}</span>`;
