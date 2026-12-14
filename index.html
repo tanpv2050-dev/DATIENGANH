@@ -83,12 +83,45 @@ summary{cursor:pointer;padding:4px 0;user-select:none}
 .card-mini{border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--bg)}
 .conn-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--amber);margin-right:6px}
 .conn-dot.live{background:var(--ok)}
+
+.login-backdrop{position:fixed;inset:0;z-index:40;background:rgba(10,22,30,.68);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:16px}
+.login-card{width:100%;max-width:460px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.login-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.login-head h3{margin:0;font-size:1.25rem}
+.login-mode-bar{display:flex;gap:6px;background:var(--bg);padding:4px;border-radius:10px;border:1px solid var(--line);margin-bottom:14px}
+.login-mode-bar button{flex:1;padding:6px 10px;border:none;background:transparent;border-radius:7px;font-weight:600}
+.login-mode-bar button[aria-selected="true"]{background:var(--teal);color:#fff}
+
+
+.class-tools-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:12px;margin-top:8px}
+.tool-card{border:1px solid var(--line);border-radius:10px;padding:14px;background:var(--bg);display:flex;flex-direction:column;gap:8px}
+.timer-readout{font-size:2rem;font-weight:800;font-variant-numeric:tabular-nums;color:var(--teal);letter-spacing:1px}
+.pick-box{min-height:64px;display:flex;align-items:center;justify-content:center;text-align:center;border:1px dashed var(--line);border-radius:8px;padding:10px;background:var(--card);font-weight:700;font-size:1.15rem}
+.task-item{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--card);font-size:.92rem}
+.task-item.done span{text-decoration:line-through;color:var(--mute)}
+
+
+.grp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:10px}
+.grp-card{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--card)}
+.grp-head{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px}
+.grp-pts{font-size:1.15rem;font-weight:800;color:var(--teal)}
+.journal-list{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.journal-item{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--card)}
+.journal-meta{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:.82rem;color:var(--mute)}
+
 </style>
 </head>
 <body>
 <main>
-<h1>STEM-CLIL Digital Learning Hub</h1>
-<p class="mute">Lấy <b>Content First</b> làm trọng tâm, tích hợp hợp lý <b>25% – 30% tiếng Anh</b> (từ vựng chuyên ngành, khung câu giao tiếp &amp; bài tập thực hành) vào học liệu điện tử và bài giảng trình chiếu.</p>
+<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap">
+  <div>
+    <h1>STEM-CLIL Digital Learning Hub</h1>
+    <p class="mute">Lấy <b>Content First</b> làm trọng tâm, tích hợp hợp lý <b>25% – 30% tiếng Anh</b> (từ vựng chuyên ngành, khung câu giao tiếp &amp; bài tập thực hành) vào học liệu điện tử và bài giảng trình chiếu.</p>
+  </div>
+  <div style="display:flex;gap:8px;align-items:center;padding-top:6px">
+    <button class="teal" id="openLoginModalBtn">🔐 Đăng nhập Giáo viên</button>
+  </div>
+</div>
 
 <div class="tabs" id="tabs" role="group" aria-label="Chọn môn học"></div>
 
@@ -136,6 +169,110 @@ summary{cursor:pointer;padding:4px 0;user-select:none}
   <div id="lessonExArea" style="margin-top:14px"></div>
 </section>
 
+
+<!-- TIỆN ÍCH KHÔNG GIAN LỚP HỌC (BẤM GIỜ HOẠT ĐỘNG · GỌI TÊN/MÃ HS · NHIỆM VỤ LỚP) -->
+<section id="classroomTools">
+  <h2>Tiện ích không gian lớp học <span class="badge">Hỗ trợ tiết dạy CLIL</span></h2>
+  <p class="mute">Bộ công cụ nhanh giúp giáo viên điều phối thảo luận nhóm, luyện nói song ngữ và giao nhiệm vụ trực tiếp trên màn hình lớp.</p>
+  <div class="class-tools-grid">
+    <!-- Công cụ 1: Đồng hồ bấm giờ hoạt động lớp -->
+    <div class="tool-card">
+      <b>⏱️ Đồng hồ hoạt động (Timer)</b>
+      <div class="timer-readout" id="timerDisplay">05:00</div>
+      <div class="row" style="gap:6px">
+        <button class="sm" data-preset="180">3 phút (Từ vựng)</button>
+        <button class="sm" data-preset="300">5 phút (Thảo luận)</button>
+        <button class="sm" data-preset="600">10 phút (Bài tập)</button>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+        <button class="sm teal" id="timerStartBtn">▶ Bắt đầu</button>
+        <button class="sm" id="timerPauseBtn">⏸ Tạm dừng</button>
+        <button class="sm" id="timerResetBtn">↺ Đặt lại</button>
+      </div>
+    </div>
+
+    <!-- Công cụ 2: Gọi ngẫu nhiên Học sinh / Nhóm / Câu hỏi -->
+    <div class="tool-card">
+      <b>🎲 Gọi tên / Mã HS / Câu hỏi ngẫu nhiên</b>
+      <div class="pick-box" id="randomPickOut">Nhấn “Gọi ngẫu nhiên” để chọn</div>
+      <div class="row" style="gap:6px">
+        <label style="font-size:.82rem">Danh sách mã HS / nhóm (phẩy)
+          <input id="poolInput" value="11H1-01, 11H1-05, 11H1-12, Nhóm 1, Nhóm 2, Nhóm 3, Nhóm 4">
+        </label>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+        <button class="sm go" id="pickStudentBtn">🎯 Gọi HS / Nhóm</button>
+        <button class="sm teal" id="pickPromptBtn">💬 Khung câu hỏi CLIL</button>
+      </div>
+    </div>
+
+    <!-- Công cụ 3: Bảng nhiệm vụ & ghi chú trên lớp -->
+    <div class="tool-card">
+      <b>📌 Nhiệm vụ &amp; dặn dò trên lớp</b>
+      <div style="display:flex;gap:6px">
+        <input id="taskInput" placeholder="VD: Trình bày 2 câu dùng từ 'catalyst'">
+        <button class="sm teal" id="addTaskBtn">+</button>
+      </div>
+      <div id="taskList" style="display:flex;flex-direction:column;gap:6px;max-height:145px;overflow:auto"></div>
+    </div>
+  </div>
+
+  <!-- HOẠT ĐỘNG NHÓM TRÊN LỚP -->
+  <div class="tool-card" style="margin-top:12px">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+      <b>👥 Hoạt động nhóm &amp; Chia nhóm nhanh</b>
+      <div class="row" style="gap:6px;margin:0;align-items:center">
+        <label style="flex:0 0 auto;font-size:.82rem">Số nhóm
+          <select id="groupCountSel" style="width:auto;padding:4px 8px">
+            <option value="2">2 nhóm</option>
+            <option value="3">3 nhóm</option>
+            <option value="4" selected>4 nhóm</option>
+            <option value="5">5 nhóm</option>
+            <option value="6">6 nhóm</option>
+          </select>
+        </label>
+        <button class="sm teal" id="shuffleGroupsBtn">🔀 Chia nhóm ngẫu nhiên</button>
+        <button class="sm teal" id="exportGroupsCsvBtn">📥 Xuất Điểm nhóm (.csv)</button>
+        <button class="sm" id="resetGroupPtsBtn">↺ Đặt lại điểm nhóm</button>
+      </div>
+    </div>
+    <p class="mute" style="margin:2px 0">Tự động chia danh sách mã HS/thành viên ở ô bên trên thành các nhóm, gán nhiệm vụ thảo luận và cộng điểm nhanh ngay trên lớp.</p>
+    <div class="grp-grid" id="groupsBoard"></div>
+  </div>
+
+  <!-- NHẬT KÝ ĐIỆN TỬ HỌC TẬP CỦA HỌC SINH -->
+  <div class="tool-card" style="margin-top:12px">
+    <b>📓 Nhật ký điện tử học tập của học sinh (CLIL Learning Journal)</b>
+    <p class="mute" style="margin:2px 0">Học sinh (hoặc giáo viên ghi nhận nhanh trên lớp) lưu lại kiến thức cốt lõi đã hiểu, thuật ngữ tiếng Anh ấn tượng và điều còn băn khoăn sau tiết học.</p>
+    <div class="row" style="gap:8px">
+      <label style="flex:1 1 140px">Mã HS / Tên / Nhóm
+        <input id="jStuCode" placeholder="VD: 11H1-05 hoặc Nhóm 2">
+      </label>
+      <label style="flex:1 1 150px">Mức độ tự đánh giá
+        <select id="jMood">
+          <option value="Vững kiến thức &amp; thuật ngữ">🌟 Vững kiến thức &amp; thuật ngữ</option>
+          <option value="Hiểu bài, cần ôn thêm từ">👍 Hiểu bài, cần ôn thêm từ</option>
+          <option value="Cần giáo viên hỗ trợ thêm">💡 Cần giáo viên hỗ trợ thêm</option>
+        </select>
+      </label>
+    </div>
+    <label style="margin-top:6px">Điều em nắm được &amp; thuật ngữ tiếng Anh sử dụng hôm nay
+      <textarea id="jLearned" rows="2" placeholder="VD: Hiểu cân bằng hóa học (chemical equilibrium) và vai trò chất xúc tác (catalyst)..."></textarea>
+    </label>
+    <label style="margin-top:6px">Câu hỏi / Điều em muốn làm rõ thêm (tùy chọn)
+      <input id="jQuestion" placeholder="VD: Khi nào cân bằng chuyển dịch theo chiều thuận?">
+    </label>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+      <button class="sm go" id="saveJournalBtn">💾 Lưu vào Nhật ký điện tử</button>
+      <button class="sm teal" id="exportJournalCsvBtn">📥 Xuất Nhật ký (.csv)</button>
+      <button class="sm" id="exportJournalTxtBtn">📄 Xuất Báo cáo (.txt)</button>
+      <button class="sm" id="clearJournalBtn">🗑️ Xóa nhật ký hiện tại</button>
+    </div>
+    <div class="journal-list" id="journalList"></div>
+  </div>
+
+</section>
+
 <!-- 3. XƯỞNG GIÁO ÁN WORD -> ĐO TỶ LỆ 25-30% -> XUẤT PPTX -->
 <section id="studio">
   <h2>3. Xưởng giáo án số: Tải Word (.docx) → Tính chuẩn 25–30% Tiếng Anh → Xuất PPTX</h2>
@@ -166,7 +303,7 @@ summary{cursor:pointer;padding:4px 0;user-select:none}
 <div id="pres" hidden></div>
 
 <!-- 4. KHU VỰC QUẢN TRỊ GIÁO VIÊN (THEO MÔN + LỚP) & CẤU HÌNH APPS SCRIPT -->
-<section id="teacherSection">
+<section id="teacherSection" hidden>
   <h2>4. Cổng Đăng nhập &amp; Quản trị Giáo viên theo Môn học <span id="connStatus" class="badge"><span class="conn-dot" id="connDot"></span><span id="connText">Chế độ cục bộ</span></span></h2>
   <p class="mute">Mỗi tài khoản giáo viên gắn với <b>một môn giảng dạy</b> (VD: Hóa học, Toán, Vật lí, Sinh học, Tin học) và chỉ có thể đăng/cập nhật học liệu đúng môn mình phụ trách.</p>
   <details id="teacherDetails" open>
@@ -178,7 +315,7 @@ summary{cursor:pointer;padding:4px 0;user-select:none}
       <p class="mute">Để học sinh ở thiết bị khác truy cập được lớp học bằng Mã lớp / Mã học sinh, hãy dán URL Web App (<code>/exec</code>) từ Google Apps Script vào ô dưới đây (hoặc gắn sẵn trong biến <code>DEFAULT_API_URL</code> của file <code>index.html</code> trước khi đẩy lên GitHub).</p>
       <div class="row">
         <label>URL Web App Google Apps Script (kết thúc bằng /exec)
-          <input id="apiUrlInput" placeholder="https://script.google.com/macros/s/.../exec">
+          <input id="apiUrlInput" placeholder="https://script.google.com/macros/s/AKfycbzjn4DnMhk9LVFbvkW6ti95Yg8mRfh7fv1rfaIPwg809fRPfE9U7SxZAN7Xy5KjHtfN/exec">
         </label>
         <div style="flex:0 0 auto;display:flex;gap:6px">
           <button class="sm teal" id="saveApiBtn">Lưu &amp; Kiểm tra kết nối</button>
@@ -188,30 +325,18 @@ summary{cursor:pointer;padding:4px 0;user-select:none}
       <p id="apiMsg" class="mute" style="margin-top:6px"></p>
     </div>
 
-    <!-- Form Đăng nhập / Đăng ký giáo viên -->
+    <!-- Form Đăng nhập giáo viên (Tài khoản do Quản trị nhà trường cấp theo Môn + Lớp) -->
     <div id="tlog">
       <div class="row">
         <label>Email giáo viên
           <input id="em" type="email" placeholder="giaovien@chuyenlequydondb.edu.vn" autocomplete="username">
         </label>
-        <label>Mật khẩu (tối thiểu 8 ký tự)
+        <label>Mật khẩu
           <input id="pw" type="password" autocomplete="current-password">
         </label>
       </div>
-      <div class="row" style="margin-top:8px">
-        <label>Môn giảng dạy quản trị (khi tạo tài khoản)
-          <select id="regSub"></select>
-        </label>
-        <label>Các lớp phụ trách (VD: 11H1, 11H2)
-          <input id="regCls" placeholder="11H1, 11H2">
-        </label>
-        <label>Mã đăng ký trường cấp (chỉ khi tạo tài khoản)
-          <input id="rk" placeholder="Nhập REG_KEY">
-        </label>
-      </div>
       <p style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">
-        <button class="go" id="bin">Đăng nhập Giáo viên</button>
-        <button id="breg">Tạo tài khoản theo Môn + Lớp</button>
+        <button class="go" id="bin">Đăng nhập Trang Quản trị Giáo viên</button>
       </p>
     </div>
 
@@ -219,12 +344,41 @@ summary{cursor:pointer;padding:4px 0;user-select:none}
     <div id="tpan" hidden>
       <div class="out" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
         <div>
-          <b>Tài khoản quản trị:</b> <span id="profEmail"></span> ·
-          <b>Môn:</b> <span id="profSub" class="badge"></span> ·
+          <b>Không gian môn học:</b> <span id="profSub" class="badge ok"></span> ·
+          <b>Giáo viên:</b> <span id="profEmail"></span> ·
           <b>Lớp phụ trách:</b> <span id="profCls"></span>
         </div>
         <button class="sm" id="bout">Đăng xuất</button>
       </div>
+      <div class="score" id="subSpaceStats" style="margin-top:10px"></div>
+
+      <details style="margin-top:12px">
+        <summary><b>Quản trị nhà trường: Tạo / cấp tài khoản Giáo viên theo Môn + Lớp</b></summary>
+        <div class="card-mini" style="margin-top:8px">
+          <div class="row">
+            <label>Email giáo viên mới
+              <input id="admEm" type="email" placeholder="thayco.mon@chuyenlequydondb.edu.vn">
+            </label>
+            <label>Mật khẩu khởi tạo (tối thiểu 8 ký tự)
+              <input id="admPw" type="password" placeholder="Nhập mật khẩu khởi tạo">
+            </label>
+          </div>
+          <div class="row" style="margin-top:8px">
+            <label>Môn giảng dạy
+              <select id="regSub"></select>
+            </label>
+            <label>Các lớp phụ trách (VD: 11H1, 11H2)
+              <input id="regCls" placeholder="11H1, 11H2">
+            </label>
+            <label>Mã xác thực nhà trường (nếu có)
+              <input id="rk" placeholder="REG_KEY">
+            </label>
+          </div>
+          <p style="margin-top:10px">
+            <button class="teal" id="breg">+ Tạo tài khoản Giáo viên (Môn + Lớp)</button>
+          </p>
+        </div>
+      </details>
 
       <h3>Quản lý Lớp học &amp; Danh sách Mã học sinh</h3>
       <div class="row">
@@ -292,6 +446,33 @@ summary{cursor:pointer;padding:4px 0;user-select:none}
   <p class="mute">Điểm kiến thức bộ môn và điểm thuật ngữ tiếng Anh được ghi nhận độc lập, bảo đảm đánh giá công bằng năng lực khoa học của học sinh.</p>
 </section>
 </main>
+
+<div class="login-backdrop" id="loginModal" hidden role="dialog" aria-modal="true" aria-labelledby="loginModalTitle">
+  <div class="login-card">
+    <div class="login-head">
+      <div>
+        <span class="badge">Cổng Chuyên Môn Giáo Viên</span>
+        <h3 id="loginModalTitle" style="margin-top:6px">Đăng nhập Hệ thống STEM-CLIL</h3>
+      </div>
+      <button class="sm" id="closeLoginModalBtn" aria-label="Đóng">✕</button>
+    </div>
+    <p class="mute" style="margin-bottom:12px">Dành cho giáo viên bộ môn quản lý học liệu, mã lớp và danh sách học sinh của môn mình phụ trách.</p>
+
+    <label>Email giáo viên
+      <input id="m_em" type="email" placeholder="giaovien@chuyenlequydondb.edu.vn" autocomplete="username">
+    </label>
+    <label style="display:block;margin-top:10px">Mật khẩu
+      <input id="m_pw" type="password" autocomplete="current-password">
+    </label>
+    <p class="mute" style="margin-top:8px">Tài khoản đăng nhập theo <b>Môn học + Lớp phụ trách</b> do Quản trị nhà trường cấp.</p>
+
+    <div style="margin-top:16px;display:flex;gap:8px;justify-content:flex-end">
+      <button id="m_submitBtn" class="go" style="width:100%">Đăng nhập Trang Quản trị</button>
+    </div>
+    <p id="m_msg" class="mute" aria-live="polite" style="margin-top:10px"></p>
+  </div>
+</div>
+
 
 <button id="selbtn" hidden>🔊 Nghe đoạn đã chọn</button>
 
@@ -541,6 +722,13 @@ async function callApi(action, payload = {}) {
   }
   if (action === "delLesson") {
     db.L = db.L.filter(l => !(l.id === payload.id && l.owner === authToken));
+    persist();
+    return { ok: true };
+  }
+  if (action === "updateClassStudents") {
+    const cls = db.C.find(c => c.code === payload.code && c.owner === authToken);
+    if (!cls) return { err: "Không tìm thấy lớp." };
+    cls.studentCodes = String(payload.studentCodes || "").toUpperCase();
     persist();
     return { ok: true };
   }
@@ -1553,6 +1741,67 @@ function initSubjectSelects() {
   $("regSub").innerHTML = opts;
   $("csub").innerHTML = opts;
   $("lsub").innerHTML = opts;
+  if ($("m_sub")) $("m_sub").innerHTML = opts;
+}
+
+function openLoginModal() {
+  $("loginModal").hidden = false;
+  setTimeout(() => $("m_em").focus(), 40);
+}
+function closeLoginModal() {
+  $("loginModal").hidden = true;
+  $("m_msg").textContent = "";
+}
+function enterTeacherPortal(email, profile) {
+  teacherProfile = profile || { email, subject: "Hóa học", classes: "" };
+  const assignedSub = teacherProfile.subject || "Hóa học";
+  if (SUBJECT_DATA[assignedSub]) {
+    currentSub = assignedSub;
+    appState.lastSub = assignedSub;
+    saveStore("clilHubV3", appState);
+    renderSubjectView();
+  }
+  $("csub").value = assignedSub;
+  $("lsub").value = assignedSub;
+  $("csub").disabled = true;
+  $("lsub").disabled = true;
+  $("teacherSection").hidden = false;
+  $("teacherDetails").open = true;
+  $("tlog").hidden = true;
+  $("tpan").hidden = false;
+  $("openLoginModalBtn").textContent = `✓ Quản trị ${assignedSub} (${email.split("@")[0]})`;
+  $("tmsg").innerHTML = `<span style="color:var(--ok)">✓ Đã mở toàn bộ không gian học tập giảng dạy môn <b>${esc(assignedSub)}</b>.</span>`;
+  refreshTeacherDashboard();
+  $("teacherSection").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+$("openLoginModalBtn").onclick = () => {
+  if (authToken) {
+    $("teacherSection").hidden = false;
+    $("teacherSection").scrollIntoView({ behavior: "smooth", block: "start" });
+  } else {
+    openLoginModal();
+  }
+};
+$("closeLoginModalBtn").onclick = closeLoginModal;
+$("loginModal").onclick = e => { if (e.target === $("loginModal")) closeLoginModal(); };
+
+$("m_submitBtn").onclick = async () => {
+  const email = $("m_em").value.trim().toLowerCase();
+  const pw = $("m_pw").value;
+  $("m_msg").textContent = "Đang xác thực tài khoản...";
+  const res = await callApi("login", { email, pw });
+  if (res.err) {
+    $("m_msg").innerHTML = `<span style="color:var(--bad)">${esc(res.err)}</span>`;
+    return;
+  }
+  authToken = res.token;
+  $("m_pw").value = "";
+  closeLoginModal();
+  enterTeacherPortal(email, res.profile);
+};
+
+if (location.hash === "#login" || location.hash === "#teacher-login") {
+  openLoginModal(false);
 }
 
 $("saveApiBtn").onclick = async () => {
@@ -1602,23 +1851,43 @@ async function refreshTeacherDashboard() {
     $("lsub").value = teacherProfile.subject || "Hóa học";
   }
 
-  const classes = res.classes || [];
-  const lessons = res.lessons || [];
-  const shareBase = location.href.split("#")[0];
+  const assignedCls = String((teacherProfile && teacherProfile.classes) || "")
+    .split(/[,;\s]+/)
+    .map(x => x.trim().toUpperCase())
+    .filter(Boolean);
+  const allClasses = res.classes || [];
+  const classes = assignedCls.length
+    ? allClasses.filter(c => assignedCls.includes(String(c.code || "").toUpperCase()))
+    : allClasses;
+  const subFilter = (teacherProfile && teacherProfile.subject) || "";
+  const lessons = (res.lessons || []).filter(l => !subFilter || !l.subject || l.subject === subFilter);
+  const totalStuCodes = classes.reduce((acc, c) => acc + String(c.studentCodes || "").split(/[,;\s\n]+/).filter(Boolean).length, 0);
+
+  if ($("subSpaceStats")) {
+    $("subSpaceStats").innerHTML = `
+      <div>Môn phụ trách<br><strong>${esc(subFilter || currentSub)}</strong></div>
+      <div>Lớp học quản lý<br><strong>${classes.length}</strong></div>
+      <div>Danh sách mã HS<br><strong>${totalStuCodes}</strong></div>
+      <div>Học liệu đã xuất bản<br><strong>${lessons.length}</strong></div>
+    `;
+  }
 
   $("tcls").innerHTML =
-    `<tr><th>Mã lớp</th><th>Tên lớp</th><th>Môn</th><th>Mã HS đã gắn</th><th>Số bài</th><th>Liên kết HS</th><th></th></tr>` +
+    `<tr><th>Mã lớp</th><th>Tên lớp</th><th>Môn</th><th>Mã HS đã gắn</th><th>Số bài</th><th>Thao tác</th></tr>` +
     classes.map(c => {
-      const stuCount = String(c.studentCodes || "").split(/[,;\s\n]+/).filter(Boolean).length;
+      const stuList = String(c.studentCodes || "").split(/[,;\s\n]+/).filter(Boolean);
       const lesCount = lessons.filter(l => l.code === c.code).length;
       return `<tr>
         <td><b>${esc(c.code)}</b></td>
         <td>${esc(c.name)}</td>
-        <td>${esc(c.subject || "")}</td>
-        <td>${stuCount ? stuCount + " mã HS" : "Mở theo mã lớp"}</td>
+        <td>${esc(c.subject || subFilter)}</td>
+        <td>${stuList.length ? stuList.length + " mã HS" : "Mở theo mã lớp"}</td>
         <td>${lesCount}</td>
-        <td><button class="sm" data-copy="${esc(c.code)}">Chép link</button></td>
-        <td><button class="sm" data-delcls="${esc(c.code)}">Xóa</button></td>
+        <td style="display:flex;gap:4px;flex-wrap:wrap">
+          <button class="sm" data-stu="${esc(c.code)}" data-stulist="${esc(c.studentCodes || "")}">Mã HS</button>
+          <button class="sm" data-copy="${esc(c.code)}">Chép link</button>
+          <button class="sm" data-delcls="${esc(c.code)}">Xóa</button>
+        </td>
       </tr>`;
     }).join("");
 
@@ -1635,41 +1904,49 @@ async function refreshTeacherDashboard() {
     </tr>`).join("");
 }
 
-async function handleTeacherAuth(action) {
+$("bin").onclick = async () => {
   const email = $("em").value.trim().toLowerCase();
   const pw = $("pw").value;
-  const payload = {
-    email,
-    pw,
-    key: $("rk").value.trim(),
-    subject: $("regSub").value,
-    classes: $("regCls").value.trim()
-  };
   $("tmsg").textContent = "Đang xác thực tài khoản...";
-  const res = await callApi(action, payload);
+  const res = await callApi("login", { email, pw });
   if (res.err) {
     $("tmsg").innerHTML = `<span style="color:var(--bad)">${esc(res.err)}</span>`;
     return;
   }
   authToken = res.token;
-  teacherProfile = res.profile || { email, subject: payload.subject, classes: payload.classes };
   $("pw").value = "";
-  $("rk").value = "";
-  $("tlog").hidden = true;
-  $("tpan").hidden = false;
-  $("tmsg").innerHTML = `<span style="color:var(--ok)">✓ Đăng nhập thành công!</span>`;
-  refreshTeacherDashboard();
-}
+  enterTeacherPortal(email, res.profile);
+};
 
-$("bin").onclick = () => handleTeacherAuth("login");
-$("breg").onclick = () => handleTeacherAuth("register");
+$("breg").onclick = async () => {
+  const email = $("admEm").value.trim().toLowerCase();
+  const pw = $("admPw").value;
+  const subject = $("regSub").value;
+  const classes = $("regCls").value.trim();
+  const key = $("rk").value.trim();
+  $("tmsg").textContent = "Đang tạo tài khoản giáo viên theo Môn + Lớp...";
+  const res = await callApi("register", { email, pw, subject, classes, key });
+  if (res.err) {
+    $("tmsg").innerHTML = `<span style="color:var(--bad)">${esc(res.err)}</span>`;
+    return;
+  }
+  $("admEm").value = "";
+  $("admPw").value = "";
+  $("regCls").value = "";
+  $("rk").value = "";
+  $("tmsg").innerHTML = `<span style="color:var(--ok)">✓ Quản trị nhà trường đã tạo tài khoản <b>${esc(email)}</b> cho môn <b>${esc(subject)}</b> (Lớp: <b>${esc(classes || "Tự chọn")}</b>).</span>`;
+};
+
 $("bout").onclick = async () => {
   await callApi("logout");
   authToken = "";
   teacherProfile = null;
+  $("csub").disabled = false;
+  $("lsub").disabled = false;
   $("tpan").hidden = true;
   $("tlog").hidden = false;
-  $("tmsg").textContent = "Đã đăng xuất khỏi khu vực quản trị.";
+  $("teacherSection").hidden = true;
+  $("openLoginModalBtn").textContent = "🔐 Đăng nhập Giáo viên";
 };
 
 $("bcls").onclick = async () => {
@@ -1693,8 +1970,19 @@ $("bcls").onclick = async () => {
 };
 
 $("tcls").onclick = async e => {
+  const stuBtn = e.target.closest("[data-stu]");
   const copyBtn = e.target.closest("[data-copy]");
   const delBtn = e.target.closest("[data-delcls]");
+  if (stuBtn) {
+    const code = stuBtn.dataset.stu;
+    const nextList = prompt(`Cập nhật danh sách mã học sinh / SBD cho lớp ${code} (cách nhau bởi dấu phẩy):`, stuBtn.dataset.stulist || "");
+    if (nextList !== null) {
+      const r = await callApi("updateClassStudents", { code, studentCodes: nextList.trim().toUpperCase() });
+      $("tmsg").innerHTML = r.err ? `<span style="color:var(--bad)">${esc(r.err)}</span>` : `<span style="color:var(--ok)">✓ Đã cập nhật danh sách mã HS lớp <b>${esc(code)}</b>.</span>`;
+      refreshTeacherDashboard();
+    }
+    return;
+  }
   if (copyBtn) {
     const shareUrl = `${location.href.split("#")[0]}#lop-${copyBtn.dataset.copy}`;
     try {
@@ -1791,6 +2079,305 @@ $("selbtn").onclick = () => speakEn(selectedText);
 /* ============================================================================
  * KHỞI CHẠY ỨNG DỤNG
  * ============================================================================ */
+
+/* ============================================================================
+ * TIỆN ÍCH KHÔNG GIAN LỚP HỌC (TIMER · RANDOM PICKER · NHIỆM VỤ LỚP)
+ * ============================================================================ */
+let timerSec = 300, timerInterval = null;
+function renderTimer() {
+  const m = String(Math.floor(timerSec / 60)).padStart(2, "0");
+  const s = String(timerSec % 60).padStart(2, "0");
+  $("timerDisplay").textContent = `${m}:${s}`;
+}
+document.querySelectorAll("[data-preset]").forEach(btn => {
+  btn.onclick = () => {
+    clearInterval(timerInterval);
+    timerInterval = null;
+    timerSec = Number(btn.dataset.preset) || 300;
+    renderTimer();
+  };
+});
+$("timerStartBtn").onclick = () => {
+  if (timerInterval || timerSec <= 0) return;
+  timerInterval = setInterval(() => {
+    timerSec--;
+    renderTimer();
+    if (timerSec <= 0) {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      if ("speechSynthesis" in window) speakEn("Time is up! Let's share your answer.");
+    }
+  }, 1000);
+};
+$("timerPauseBtn").onclick = () => {
+  clearInterval(timerInterval);
+  timerInterval = null;
+};
+$("timerResetBtn").onclick = () => {
+  clearInterval(timerInterval);
+  timerInterval = null;
+  timerSec = 300;
+  renderTimer();
+};
+
+const CLIL_PROMPTS = [
+  "Can you explain this concept in one simple sentence?",
+  "How does this term relate to real life?",
+  "What is the key difference between the two processes?",
+  "Who can give an example using today's vocabulary?"
+];
+$("pickStudentBtn").onclick = () => {
+  const items = $("poolInput").value.split(/[,;\n]+/).map(x => x.trim()).filter(Boolean);
+  if (!items.length) { $("randomPickOut").textContent = "Chưa có mã HS hoặc nhóm"; return; }
+  const chosen = items[Math.floor(Math.random() * items.length)];
+  $("randomPickOut").innerHTML = `🎯 <span>${esc(chosen)}</span>`;
+};
+$("pickPromptBtn").onclick = () => {
+  const p = CLIL_PROMPTS[Math.floor(Math.random() * CLIL_PROMPTS.length)];
+  $("randomPickOut").innerHTML = `<span class="en" tabindex="0">${esc(p)}</span>`;
+  speakEn(p);
+};
+
+let classTasks = loadStore("clilClassTasksV1", [
+  { text: "Đọc to 3 thuật ngữ tiếng Anh trọng tâm của bài", done: false },
+  { text: "Thảo luận nhóm 5 phút & hoàn thành phiếu bài tập", done: false }
+]);
+function renderTasks() {
+  saveStore("clilClassTasksV1", classTasks);
+  $("taskList").innerHTML = classTasks.map((t, i) => `
+    <div class="task-item ${t.done ? "done" : ""}">
+      <label style="display:flex;align-items:center;gap:6px;margin:0;cursor:pointer;flex:1">
+        <input type="checkbox" style="width:auto;margin:0" data-chk="${i}" ${t.done ? "checked" : ""}>
+        <span>${esc(t.text)}</span>
+      </label>
+      <button class="sm" data-deltask="${i}" aria-label="Xóa">✕</button>
+    </div>
+  `).join("");
+}
+$("addTaskBtn").onclick = () => {
+  const val = $("taskInput").value.trim();
+  if (!val) return;
+  classTasks.unshift({ text: val, done: false });
+  $("taskInput").value = "";
+  renderTasks();
+};
+$("taskInput").onkeydown = e => { if (e.key === "Enter") $("addTaskBtn").click(); };
+$("taskList").onchange = e => {
+  const chk = e.target.closest("[data-chk]");
+  if (chk) { classTasks[Number(chk.dataset.chk)].done = chk.checked; renderTasks(); }
+};
+$("taskList").onclick = e => {
+  const del = e.target.closest("[data-deltask]");
+  if (del) { classTasks.splice(Number(del.dataset.deltask), 1); renderTasks(); }
+};
+renderTimer();
+renderTasks();
+
+
+/* ============================================================================
+ * HOẠT ĐỘNG NHÓM & NHẬT KÝ ĐIỆN TỬ HỌC TẬP CỦA HỌC SINH
+ * ============================================================================ */
+let groupState = loadStore("clilGroupStateV1", { count: 4, teams: [], scores: {} });
+
+function buildGroups() {
+  const count = Math.max(2, Math.min(8, Number($("groupCountSel").value) || 4));
+  const rawPool = $("poolInput").value.split(/[,;\n]+/).map(x => x.trim()).filter(Boolean);
+  const pool = shuffleArr(rawPool.length ? rawPool : ["HS 1", "HS 2", "HS 3", "HS 4", "HS 5", "HS 6", "HS 7", "HS 8"]);
+  const teams = Array.from({ length: count }, (_, idx) => ({
+    name: `Nhóm ${idx + 1}`,
+    members: []
+  }));
+  pool.forEach((m, i) => {
+    teams[i % count].members.push(m);
+  });
+  const nextScores = {};
+  teams.forEach(t => { nextScores[t.name] = groupState.scores[t.name] || 0; });
+  groupState = { count, teams, scores: nextScores };
+  saveStore("clilGroupStateV1", groupState);
+  renderGroupsBoard();
+}
+
+function renderGroupsBoard() {
+  if (!groupState.teams || !groupState.teams.length) {
+    buildGroups();
+    return;
+  }
+  $("groupCountSel").value = String(groupState.count || 4);
+  $("groupsBoard").innerHTML = groupState.teams.map(t => {
+    const pts = groupState.scores[t.name] || 0;
+    return `
+      <div class="grp-card">
+        <div class="grp-head">
+          <b>${esc(t.name)}</b>
+          <span class="grp-pts" id="gpts_${esc(t.name)}">${pts} đ</span>
+        </div>
+        <p class="mute" style="margin:0 0 8px;min-height:38px">${t.members.length ? esc(t.members.join(", ")) : "Chưa có thành viên"}</p>
+        <div style="display:flex;gap:4px;flex-wrap:wrap">
+          <button class="sm teal" data-addpts="${esc(t.name)}" data-delta="1">+1</button>
+          <button class="sm teal" data-addpts="${esc(t.name)}" data-delta="2">+2</button>
+          <button class="sm" data-addpts="${esc(t.name)}" data-delta="-1">-1</button>
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
+$("shuffleGroupsBtn").onclick = buildGroups;
+$("groupCountSel").onchange = buildGroups;
+$("resetGroupPtsBtn").onclick = () => {
+  Object.keys(groupState.scores).forEach(k => { groupState.scores[k] = 0; });
+  saveStore("clilGroupStateV1", groupState);
+  renderGroupsBoard();
+};
+$("groupsBoard").onclick = e => {
+  const btn = e.target.closest("[data-addpts]");
+  if (!btn) return;
+  const gName = btn.dataset.addpts;
+  const delta = Number(btn.dataset.delta) || 0;
+  groupState.scores[gName] = Math.max(0, (groupState.scores[gName] || 0) + delta);
+  saveStore("clilGroupStateV1", groupState);
+  renderGroupsBoard();
+};
+
+let studentJournals = loadStore("clilStudentJournalV1", []);
+function renderJournals() {
+  saveStore("clilStudentJournalV1", studentJournals);
+  if (!studentJournals.length) {
+    $("journalList").innerHTML = `<p class="mute" style="margin:4px 0">Chưa có bản ghi nhật ký học tập nào. Hãy nhập nội dung và bấm “Lưu vào Nhật ký điện tử”.</p>`;
+    return;
+  }
+  $("journalList").innerHTML = studentJournals.map((j, idx) => `
+    <div class="journal-item">
+      <div class="journal-meta">
+        <span><b>${esc(j.stu || "Học sinh")}</b> · <span class="badge">${esc(j.sub || currentSub)}</span> · <span class="badge ok">${esc(j.mood)}</span></span>
+        <span>${esc(j.time)} <button class="sm" data-delj="${idx}" aria-label="Xóa nhật ký">✕</button></span>
+      </div>
+      <p style="margin:6px 0 2px"><span class="en" tabindex="0">${esc(j.learned)}</span></p>
+      ${j.question ? `<p class="mute" style="margin:2px 0 0"><b>Câu hỏi / Băn khoăn:</b> ${esc(j.question)}</p>` : ""}
+    </div>
+  `).join("");
+}
+
+$("saveJournalBtn").onclick = () => {
+  const learned = $("jLearned").value.trim();
+  if (!learned) {
+    alert("Vui lòng nhập nội dung kiến thức hoặc thuật ngữ em đã nắm được.");
+    return;
+  }
+  const activeStuCode = ($("cmsg").textContent.match(/mã\s+([A-Z0-9_-]+)/i) || [])[1] || "";
+  const stu = $("jStuCode").value.trim().toUpperCase() || activeStuCode || "Học sinh";
+  const mood = $("jMood").value;
+  const question = $("jQuestion").value.trim();
+  const now = new Date();
+  const timeStr = `${now.toLocaleDateString("vi-VN")} ${now.toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit" })}`;
+
+  studentJournals.unshift({
+    stu,
+    sub: currentSub,
+    mood,
+    learned,
+    question,
+    time: timeStr
+  });
+  $("jLearned").value = "";
+  $("jQuestion").value = "";
+  renderJournals();
+};
+
+$("clearJournalBtn").onclick = () => {
+  if (!studentJournals.length) return;
+  if (confirm("Xóa toàn bộ nhật ký điện tử học tập đang lưu trên trình duyệt này?")) {
+    studentJournals = [];
+    renderJournals();
+  }
+};
+
+$("journalList").onclick = e => {
+  const del = e.target.closest("[data-delj]");
+  if (!del) return;
+  studentJournals.splice(Number(del.dataset.delj), 1);
+  renderJournals();
+};
+
+
+function downloadFile(filename, content, mimeType) {
+  const blob = new Blob([content], { type: mimeType });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function csvCell(v) {
+  const s = String(v == null ? "" : v).replace(/"/g, '""');
+  return `"${s}"`;
+}
+
+$("exportGroupsCsvBtn").onclick = () => {
+  if (!groupState.teams || !groupState.teams.length) {
+    alert("Chưa có dữ liệu nhóm để xuất.");
+    return;
+  }
+  const rows = [
+    ["Nhóm", "Điểm", "Thành viên / Mã HS"].map(csvCell).join(",")
+  ];
+  groupState.teams.forEach(t => {
+    const pts = groupState.scores[t.name] || 0;
+    rows.push([t.name, pts, (t.members || []).join("; ")].map(csvCell).join(","));
+  });
+  const stamp = new Date().toISOString().slice(0, 10);
+  downloadFile(`diem_hoat_dong_nhom_${stamp}.csv`, "\uFEFF" + rows.join("\r\n"), "text/csv;charset=utf-8;");
+};
+
+$("exportJournalCsvBtn").onclick = () => {
+  if (!studentJournals.length) {
+    alert("Chưa có bản ghi nhật ký điện tử nào để xuất.");
+    return;
+  }
+  const rows = [
+    ["Thời gian", "Mã HS / Nhóm", "Môn học", "Mức độ tự đánh giá", "Kiến thức & Thuật ngữ tiếng Anh", "Câu hỏi / Băn khoăn"].map(csvCell).join(",")
+  ];
+  studentJournals.forEach(j => {
+    rows.push([
+      j.time || "",
+      j.stu || "",
+      j.sub || "",
+      j.mood || "",
+      j.learned || "",
+      j.question || ""
+    ].map(csvCell).join(","));
+  });
+  const stamp = new Date().toISOString().slice(0, 10);
+  downloadFile(`nhat_ky_hoc_tap_clil_${stamp}.csv`, "\uFEFF" + rows.join("\r\n"), "text/csv;charset=utf-8;");
+};
+
+$("exportJournalTxtBtn").onclick = () => {
+  if (!studentJournals.length) {
+    alert("Chưa có bản ghi nhật ký điện tử nào để xuất.");
+    return;
+  }
+  const lines = [
+    "BÁO CÁO NHẬT KÝ ĐIỆN TỬ HỌC TẬP (STEM-CLIL)",
+    "==========================================",
+    ""
+  ];
+  studentJournals.forEach((j, idx) => {
+    lines.push(`${idx + 1}. [${j.time || ""}] ${j.stu || "Học sinh"} | Môn: ${j.sub || ""} | Đánh giá: ${j.mood || ""}`);
+    lines.push(`   - Kiến thức & thuật ngữ: ${j.learned || ""}`);
+    if (j.question) lines.push(`   - Câu hỏi / Băn khoăn: ${j.question}`);
+    lines.push("");
+  });
+  const stamp = new Date().toISOString().slice(0, 10);
+  downloadFile(`nhat_ky_hoc_tap_clil_${stamp}.txt`, lines.join("\r\n"), "text/plain;charset=utf-8;");
+};
+
+renderGroupsBoard();
+renderJournals();
+
 initSubjectSelects();
 updateConnBadge();
 renderSubjectView();
