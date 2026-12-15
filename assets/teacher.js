@@ -458,6 +458,7 @@ function buildLessonSlides() {
     const chunk = vSel.slice(i, i + 5);
     slides.push({
       kind: "table",
+      vocab: true,
       title: `2. Key Vocabulary – Từ vựng mới (${i + 1}–${i + chunk.length}/${vSel.length})`,
       headers: ["English Term", "Nghĩa tiếng Việt", "Definition / Context"],
       rows: chunk.map(v => [v.en, v.vi, v.df || "—"]),
@@ -652,12 +653,24 @@ $("bppt").onclick = async () => {
           sd.addTable(
             [
               s.headers.map(h => ({ text: h, options: { bold: true, color: "FFFFFF", fill: { color: C_TEAL } } })),
-              ...s.rows.map(r => r.map(cell => ({ text: String(cell || "") })))
+              ...s.rows.map(r => r.map((cell, ci) => {
+                const txt = String(cell || "");
+                // Slide từ vựng: cột tiếng Anh có nút 🔊 gắn liên kết đọc mẫu (bấm khi ở chế độ Slide Show, cần Internet)
+                if (s.vocab && ci === 0 && txt) {
+                  const url = "https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=en&q=" + encodeURIComponent(txt.replace(/\s*\(.*?\)\s*/g, " ").trim());
+                  return { text: [
+                    { text: "\uD83D\uDD0A ", options: { hyperlink: { url, tooltip: "Nghe phát âm: " + txt } } },
+                    { text: txt }
+                  ] };
+                }
+                return { text: txt };
+              }))
             ],
             { x: 0.6, y: topY, w: 12.1, fontSize: 14, fontFace: "Calibri", border: { type: "solid", color: "CFDBE2", pt: 0.5 }, valign: "top" }
           );
         }
       }
+      if (s.vocab) sd.addText("\uD83D\uDD0A Bấm biểu tượng loa cạnh từ để nghe phát âm (chế độ Trình chiếu, cần Internet).", { x: 0.6, y: 7.0, w: 12.1, h: 0.35, fontSize: 12, italic: true, color: C_MUTE, fontFace: "Calibri" });
       if (s.note) sd.addNotes(s.note);
     });
 
