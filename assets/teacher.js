@@ -1345,11 +1345,24 @@ function pickStudentFile(code, current) {
     $("tmsg").textContent = "Đang đọc file…";
     let raw = "";
     try {
+      const dx = s => String(s == null ? "" : s).replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCodePoint(parseInt(h, 16))).replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(+d)).replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&amp;/g, "&");
+      const HDR = /^m[ãa]\s/i;   // cột có tiêu đề bắt đầu bằng "Mã" (Mã học sinh / SBD)
       if (/\.xlsx$/i.test(f.name)) {
-        const buf = await f.arrayBuffer(), pick = (x, re) => [...x.matchAll(re)].map(m => m[1]);
-        const ss = await unzipDocxXml(buf, "xl/sharedStrings.xml").catch(() => ""), sh = await unzipDocxXml(buf, "xl/worksheets/sheet1.xml");
-        raw = [...pick(ss, /<t[^>]*>([^<]*)<\/t>/g), ...[...sh.matchAll(/<c\b(?![^>]*t="s")[^>]*>\s*<v>([^<]*)<\/v>/g)].map(m => m[1])].join(" ");
-      } else raw = await f.text();
+        const buf = await f.arrayBuffer();
+        const ssx = await unzipDocxXml(buf, "xl/sharedStrings.xml").catch(() => ""), shx = await unzipDocxXml(buf, "xl/worksheets/sheet1.xml");
+        const ss = [...ssx.matchAll(/<si>([\s\S]*?)<\/si>/g)].map(m => [...m[1].matchAll(/<t[^>]*>([^<]*)<\/t>/g)].map(x => dx(x[1])).join(""));
+        const cells = [...shx.matchAll(/<c\b([^>]*?)(?:\/>|>([\s\S]*?)<\/c>)/g)].map(m => {
+          const ref = (m[1].match(/r="([A-Z]+)(\d+)"/) || []), t = (m[1].match(/t="(\w+)"/) || [])[1], body = m[2] || "", v = (body.match(/<v>([^<]*)<\/v>/) || [])[1], is = (body.match(/<t[^>]*>([^<]*)<\/t>/) || [])[1];
+          return { col: ref[1], row: +ref[2], val: t === "s" ? ss[+v] : (t === "inlineStr" ? dx(is) : dx(v)) };
+        });
+        const h = cells.find(c => HDR.test(String(c.val || "").trim()));
+        raw = h ? cells.filter(c => c.col === h.col && c.row > h.row).map(c => c.val || "").join(" ")
+                : [...ss, ...cells.filter(c => c.val).map(c => c.val)].join(" ");
+      } else {
+        const txt = await f.text(), rows = txt.split(/\r?\n/).map(l => l.split(/[,;\t]/).map(x => x.trim()));
+        const hi = rows.findIndex(r => r.some(c => HDR.test(c))), ci = hi >= 0 ? rows[hi].findIndex(c => HDR.test(c)) : -1;
+        raw = hi >= 0 ? rows.slice(hi + 1).map(r => r[ci] || "").join(" ") : txt;
+      }
     } catch (err) { $("tmsg").innerHTML = `<span style="color:var(--bad)">Không đọc được file. Hãy lưu lại dạng .xlsx hoặc .csv.</span>`; return; }
     const found = [...new Set(raw.split(/[\s,;\t]+/).map(x => x.trim().toUpperCase()).filter(x => /^[A-Z0-9_-]{3,20}$/.test(x) && /\d/.test(x)))];
     if (!found.length) { $("tmsg").innerHTML = `<span style="color:var(--bad)">Không tìm thấy mã học sinh nào (mã cần có chữ số, mỗi mã một ô hoặc một dòng).</span>`; return; }
