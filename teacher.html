@@ -45,10 +45,11 @@
   <h2>Cổng Đăng nhập &amp; Quản trị Giáo viên theo Môn học <span id="connStatus" class="badge"><span class="conn-dot" id="connDot"></span><span id="connText">Chế độ cục bộ</span></span></h2>
   <p class="mute">Mỗi tài khoản giáo viên gắn với <b>một môn giảng dạy</b> (VD: Hóa học, Toán, Vật lí, Sinh học, Tin học) và chỉ có thể đăng/cập nhật học liệu đúng môn mình phụ trách.</p>
   <details id="teacherDetails" open>
-    <summary><b>Mở / thu gọn bảng điều khiển &amp; kết nối Google Apps Script</b></summary>
+    <summary><b>Mở / thu gọn bảng điều khiển</b></summary>
 
+    <!-- Ẩn mặc định; quản trị mở bằng cách thêm #setup vào cuối địa chỉ trang (teacher.html#setup) -->
     <!-- Cấu hình kết nối GitHub Pages <-> Google Apps Script -->
-    <div class="card-mini" style="margin:12px 0">
+    <div class="card-mini" id="apiPanel" style="margin:12px 0;display:none">
       <b>Kết nối đồng bộ dữ liệu trực tuyến (GitHub Pages ↔ Google Apps Script)</b>
       <p class="mute">Để học sinh ở thiết bị khác truy cập được lớp học bằng Mã lớp / Mã học sinh, hãy dán URL Web App (<code>/exec</code>) từ Google Apps Script vào ô dưới đây (hoặc gắn sẵn trong biến <code>DEFAULT_API_URL</code> của file <code>index.html</code> trước khi đẩy lên GitHub).</p>
       <div class="row">
