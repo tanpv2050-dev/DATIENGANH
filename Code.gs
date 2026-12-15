@@ -9,10 +9,12 @@
 const SHEETS = {
   Teachers: ['email', 'salt', 'hash'],
   Classes: ['code', 'name', 'owner'],
-  Lessons: ['id', 'owner', 'code', 'subject', 'title', 'text', 'vocab']
+  Lessons: ['id', 'owner', 'code', 'subject', 'title', 'text', 'vocab'],
+  TeacherMeta: ['email', 'subject', 'classes'],
+  ClassMeta: ['code', 'subject', 'studentCodes']
 };
 
-const WRITE_ACTIONS = ['register', 'saveClass', 'saveLesson', 'delLesson', 'delClass', 'adminSet', 'adminDel'];
+const WRITE_ACTIONS = ['register', 'saveClass', 'saveLesson', 'delLesson', 'delClass', 'adminSet', 'adminDel', 'updateClassStudents'];
 // Quản trị viên: email trong Script property ADMIN_EMAILS (cách nhau bằng dấu phẩy).
 function adm_() { return (PropertiesService.getScriptProperties().getProperty('ADMIN_EMAILS') || '').toLowerCase().split(/[,;\s]+/).filter(Boolean); }
 const MAX_FAIL = 5;
@@ -63,17 +65,38 @@ function normEmail_(email) {
   return String(email || '').trim().toLowerCase().slice(0, 120);
 }
 
+// Môn, lớp phụ trách và danh sách mã học sinh lưu trong hai sheet riêng (TeacherMeta, ClassMeta),
+// không còn dùng Script Properties (giới hạn ~9KB). Giao diện hàm giữ nguyên: {teachers:{}, classes:{}}.
 function getMetaStore_() {
-  const props = PropertiesService.getScriptProperties();
-  try {
-    return JSON.parse(props.getProperty('CLIL_META_V4') || '{"teachers":{},"classes":{}}');
-  } catch (_) {
-    return { teachers: {}, classes: {} };
+  const meta = { teachers: {}, classes: {} };
+  getRows_('TeacherMeta').forEach(r => { if (r.email) meta.teachers[r.email.toLowerCase()] = { subject: r.subject, classes: r.classes }; });
+  getRows_('ClassMeta').forEach(r => { if (r.code) meta.classes[r.code.toUpperCase()] = { subject: r.subject, studentCodes: r.studentCodes }; });
+  if (!Object.keys(meta.teachers).length && !Object.keys(meta.classes).length) {   // chuyển dữ liệu cũ (nếu có) một lần
+    try {
+      const old = JSON.parse(PropertiesService.getScriptProperties().getProperty('CLIL_META_V4') || '');
+      if (old && (old.teachers || old.classes)) {
+        const m = { teachers: old.teachers || {}, classes: old.classes || {} };
+        saveMetaStore_(m);
+        return m;
+      }
+    } catch (_) {}
+  }
+  return meta;
+}
+
+function writeSheet_(name, rows) {
+  const s = getSheet_(name), n = SHEETS[name].length;
+  if (s.getLastRow() > 1) s.getRange(2, 1, s.getLastRow() - 1, n).clearContent();
+  if (rows.length) {
+    const r = s.getRange(2, 1, rows.length, n);
+    r.setNumberFormat('@');   // định dạng văn bản: ô không bao giờ bị hiểu là công thức
+    r.setValues(rows);
   }
 }
 
 function saveMetaStore_(meta) {
-  PropertiesService.getScriptProperties().setProperty('CLIL_META_V4', JSON.stringify(meta));
+  writeSheet_('TeacherMeta', Object.keys(meta.teachers).map(e => [e, meta.teachers[e].subject || '', meta.teachers[e].classes || '']));
+  writeSheet_('ClassMeta', Object.keys(meta.classes).map(c => [c, meta.classes[c].subject || '', meta.classes[c].studentCodes || '']));
 }
 
 function doGet(e) {
@@ -322,6 +345,17 @@ function handleRequest_(d) {
     return { code: customCode };
   }
 
+  if (a === 'updateClassStudents') {
+    const code = String(d.code || '').trim().toUpperCase();
+    const mine = getRows_('Classes').find(c => c.code.toUpperCase() === code && c.owner.toLowerCase() === me);
+    if (!mine) return { err: 'Bạn không có quyền quản trị lớp này.' };
+    const meta = getMetaStore_();
+    const list = String(d.studentCodes || '').toUpperCase().split(/[\s,;]+/).filter(x => /^[A-Z0-9_-]{2,20}$/.test(x));
+    meta.classes[code] = Object.assign(meta.classes[code] || {}, { studentCodes: Array.from(new Set(list)).join(', ').slice(0, 20000) });
+    saveMetaStore_(meta);
+    return { ok: true, n: list.length };
+  }
+
   if (a === 'saveLesson') {
     const l = d.l || {};
     const targetCode = String(l.code || '').trim().toUpperCase();
@@ -329,17 +363,26 @@ function handleRequest_(d) {
     if (!myClass) return { err: 'Bạn không có quyền quản trị lớp này.' };
 
     const title = String(l.title || '').trim();
-    const text = String(l.text || '').trim();
-    if (!title || !text) return { err: 'Thiếu tiêu đề hoặc nội dung bài học.' };
+    const vocab = String(l.vocab || '').trim();
+    let text = String(l.text || '').trim();
+    // Bài chỉ có bảng từ vựng vẫn hợp lệ: nội dung (text) lấy từ cột định nghĩa của vocab (en|vi|định nghĩa).
+    if (!text && vocab) {
+      text = vocab.split(/\n+/).map(s => (s.split('|')[2] || '').trim()).filter(Boolean).join('\n')
+        || vocab.split(/\n+/).map(s => s.split('|').slice(0, 2).join(' – ').trim()).filter(Boolean).join('\n');
+    }
+    if (!title) return { err: 'Thiếu tiêu đề bài học.' };
+    if (!text) return { err: 'Thiếu nội dung bài học: hãy chọn ít nhất một từ vựng, khung câu hoặc bài tập.' };
 
     const meta = getMetaStore_();
     const cMeta = meta.classes[targetCode] || {};
 
     // Cùng lớp + cùng tiêu đề (hoặc cùng id): cập nhật bài cũ, không nhân đôi.
+    // Tiêu đề so khớp sau khi bỏ hậu tố tỷ lệ " [EN: 27%]" để lưu lại với tỷ lệ khác vẫn là CẬP NHẬT, không tạo bài trùng.
+    const baseTitle_ = t => String(t || '').replace(/\s*\[EN:[^\]]*\]\s*$/i, '').trim().toLowerCase();
     const ls = getSheet_('Lessons'), lv = ls.getDataRange().getValues(), st = safeCell_(title, 180);
-    const vals = [targetCode, safeCell_(l.subject || cMeta.subject || 'Hóa học', 50), st, safeCell_(text, 25000), safeCell_(l.vocab || '', 12000)];
+    const vals = [targetCode, safeCell_(l.subject || cMeta.subject || 'Hóa học', 50), st, safeCell_(text, 25000), safeCell_(vocab, 12000)];
     for (let i = 1; i < lv.length; i++) {
-      const hit = l.id ? String(lv[i][0]) === String(l.id) : (String(lv[i][2]).toUpperCase() === targetCode && String(lv[i][4]) === st);
+      const hit = l.id ? String(lv[i][0]) === String(l.id) : (String(lv[i][2]).toUpperCase() === targetCode && baseTitle_(lv[i][4]) === baseTitle_(title));
       if (hit && String(lv[i][1]).toLowerCase() === me) { ls.getRange(i + 1, 3, 1, 5).setValues([vals]); return { ok: true, updated: true }; }
     }
     ls.appendRow([Utilities.getUuid(), me, ...vals]);

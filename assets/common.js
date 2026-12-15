@@ -239,9 +239,20 @@ async function callApi(action, payload = {}) {
     return { code };
   }
   if (action === "saveLesson") {
-    db.L.push({ id: Date.now() + "", owner: authToken, ...payload.l });
+    const l = payload.l || {};
+    const title = String(l.title || "").trim(), vocab = String(l.vocab || "").trim();
+    let text = String(l.text || "").trim();
+    if (!text && vocab) text = vocab.split(/\n+/).map(s => (s.split("|")[2] || "").trim()).filter(Boolean).join("\n");
+    if (!title) return { err: "Thiếu tiêu đề bài học." };
+    if (!text) return { err: "Thiếu nội dung bài học: hãy chọn ít nhất một từ vựng, khung câu hoặc bài tập." };
+    // Cùng lớp + cùng tiêu đề (bỏ hậu tố " [EN: x%]") thì cập nhật bài cũ, giống Apps Script.
+    const base = t => String(t || "").replace(/\s*\[EN:[^\]]*\]\s*$/i, "").trim().toLowerCase();
+    const code = String(l.code || "").toUpperCase();
+    const old = db.L.find(x => x.owner === authToken && String(x.code || "").toUpperCase() === code && base(x.title) === base(title));
+    if (old) Object.assign(old, l, { title, text, vocab, id: old.id, owner: authToken });
+    else db.L.push({ id: Date.now() + "", owner: authToken, ...l, title, text, vocab });
     persist();
-    return { ok: true };
+    return old ? { ok: true, updated: true } : { ok: true };
   }
   if (action === "delLesson") {
     db.L = db.L.filter(l => !(l.id === payload.id && l.owner === authToken));

@@ -171,6 +171,9 @@ function parseTaskBlocks(bs) {
       cur.tb.push(b.rows);
       continue;
     }
+    // Nhãn đáp án in đậm "A." "B." "C." "D." là lựa chọn của câu hỏi, không phải tiêu đề bài tập mới
+    const isOptionLabel = /^([A-E][.)]?\s*)+$/.test(b.s);
+    if (isOptionLabel) continue;
     if (b.lab || TASK_HEAD_RE.test(b.s)) {
       if (!cur || cur.it.length || cur.tb.length) startNew(b.s);
       else cur.h = /^\W*[A-Z]?\.?\s*(work ?sheets?|exercises?|homework)\W*$/i.test(cur.h) ? b.s : `${cur.h} – ${b.s}`;
@@ -686,27 +689,34 @@ $("bsave").onclick = async () => {
   const tSel = getSelectedIndices("t").map(i => currentUnit.T[i]).filter(Boolean);
   const ratioPct = calcEnglishRatio().pct + "%";
 
-  // Tạo câu hỏi trắc nghiệm từ vựng tự động kèm theo bài học để học sinh làm trên web
-  const autoExercises = vSel.slice(0, 6).map(v => {
-    const distractors = shuffleArr(vSel.filter(x => x.en !== v.en)).slice(0, 3).map(x => x.en);
-    return {
-      q: `Thuật ngữ tiếng Anh nào có nghĩa là "${v.vi}"?${v.df ? ` (${v.df})` : ""}`,
-      opts: shuffleArr([v.en, ...distractors]),
-      ans: v.en
-    };
-  }).filter(ex => ex.opts.length >= 2);
+  // (Câu hỏi trắc nghiệm từ vựng do trang Học sinh tự dựng từ danh sách vocab, nên không cần gửi kèm.)
 
   const lockedSub = (teacherProfile && teacherProfile.subject) || currentSub;
   if (teacherProfile && teacherProfile.subject && currentSub !== teacherProfile.subject) {
     $("smsg").innerHTML = `<span style="color:var(--bad)">Tài khoản của bạn thuộc môn <b>${esc(teacherProfile.subject)}</b>, không thể lưu bài của môn <b>${esc(currentSub)}</b>.</span>`;
     return;
   }
+  // Nội dung bài (text): mục tiêu + khung câu + bài tập đã chọn.
+  // Nếu giáo án không có mục tiêu và thầy/cô chỉ tick từ vựng thì text từng bị rỗng -> backend báo
+  // "Thiếu tiêu đề hoặc nội dung bài học". Nay có phương án dự phòng để luôn có nội dung hợp lệ.
+  const clean = s => String(s == null ? "" : s).replace(/[|\r]+/g, " ").trim();
+  let lessonLines = [
+    ...currentUnit.O.slice(0, 3),
+    ...fSel,
+    ...tSel.flatMap(t => [t.h, ...t.it.slice(0, 4)])
+  ].map(clean).filter(Boolean);
+  if (!lessonLines.length) lessonLines = vSel.map(v => clean(v.df)).filter(Boolean);                   // câu định nghĩa/ngữ cảnh của từ vựng
+  if (!lessonLines.length) lessonLines = vSel.map(v => `${clean(v.en)} – ${clean(v.vi)}`).filter(x => x !== " – ");
+  if (!lessonLines.length) {
+    $("smsg").innerHTML = `<span style="color:var(--bad)">Chưa chọn mục nào để lưu. Hãy tích ít nhất một từ vựng, khung câu hoặc bài tập (hoặc bấm “Tự động cân chỉnh”).</span>`;
+    return;
+  }
   const lessonPayload = {
     code: targetClass,
     subject: lockedSub,
     title: `${currentUnit.title} [EN: ${ratioPct}]`,
-    text: [...currentUnit.O.slice(0, 3), ...fSel, ...tSel.flatMap(t => t.it.slice(0, 4))].join("\n"),
-    vocab: vSel.map(v => [v.en, v.vi, v.df || ""].join("|")).join("\n")
+    text: lessonLines.join("\n"),
+    vocab: vSel.map(v => [v.en, v.vi, v.df || ""].map(clean).join("|")).join("\n")
   };
 
   $("smsg").textContent = "Đang đồng bộ học liệu lên lớp...";
