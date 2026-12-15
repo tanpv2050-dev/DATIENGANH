@@ -814,6 +814,10 @@ if (location.hash === "#login" || location.hash === "#teacher-login") {
   openLoginModal(false);
 }
 
+
+// Khung kết nối Apps Script được ẩn với giáo viên; quản trị mở bằng teacher.html#setup
+if (/setup/i.test(location.hash) && $("apiPanel")) $("apiPanel").style.display = "";
+
 $("saveApiBtn").onclick = async () => {
   const url = $("apiUrlInput").value.trim();
   if (url && !/^https:\/\/script\.google\.com\/macros\/s\/.+\/exec/.test(url)) {
