@@ -872,6 +872,7 @@ async function refreshTeacherDashboard() {
         <td>${lesCount}</td>
         <td style="display:flex;gap:4px;flex-wrap:wrap">
           <button class="sm" data-stu="${esc(c.code)}" data-stulist="${esc(c.studentCodes || "")}">Mã HS</button>
+          <button class="sm" data-stufile="${esc(c.code)}" data-stulist="${esc(c.studentCodes || "")}">Nhập file</button>
           <button class="sm" data-copy="${esc(c.code)}">Chép link</button>
           <button class="sm" data-delcls="${esc(c.code)}">Xóa</button>
         </td>
@@ -957,6 +958,8 @@ $("bcls").onclick = async () => {
 };
 
 $("tcls").onclick = async e => {
+  const fileBtn = e.target.closest("[data-stufile]");
+  if (fileBtn) { pickStudentFile(fileBtn.dataset.stufile, fileBtn.dataset.stulist || ""); return; }
   const stuBtn = e.target.closest("[data-stu]");
   const copyBtn = e.target.closest("[data-copy]");
   const delBtn = e.target.closest("[data-delcls]");
@@ -1327,3 +1330,34 @@ renderJournals();
 initSubjectSelects();
 updateConnBadge();
 if (!authToken) openLoginModal();
+
+/* ===== Nhập danh sách mã học sinh từ file (.xlsx, .csv, .txt): mỗi mã một ô/dòng ===== */
+let stuFileInput = null;
+function pickStudentFile(code, current) {
+  if (!stuFileInput) {
+    stuFileInput = document.createElement("input");
+    stuFileInput.type = "file"; stuFileInput.accept = ".xlsx,.csv,.txt"; stuFileInput.hidden = true;
+    document.body.append(stuFileInput);
+  }
+  stuFileInput.value = "";
+  stuFileInput.onchange = async () => {
+    const f = stuFileInput.files[0]; if (!f) return;
+    $("tmsg").textContent = "Đang đọc file…";
+    let raw = "";
+    try {
+      if (/\.xlsx$/i.test(f.name)) {
+        const buf = await f.arrayBuffer(), pick = (x, re) => [...x.matchAll(re)].map(m => m[1]);
+        const ss = await unzipDocxXml(buf, "xl/sharedStrings.xml").catch(() => ""), sh = await unzipDocxXml(buf, "xl/worksheets/sheet1.xml");
+        raw = [...pick(ss, /<t[^>]*>([^<]*)<\/t>/g), ...[...sh.matchAll(/<c\b(?![^>]*t="s")[^>]*>\s*<v>([^<]*)<\/v>/g)].map(m => m[1])].join(" ");
+      } else raw = await f.text();
+    } catch (err) { $("tmsg").innerHTML = `<span style="color:var(--bad)">Không đọc được file. Hãy lưu lại dạng .xlsx hoặc .csv.</span>`; return; }
+    const found = [...new Set(raw.split(/[\s,;\t]+/).map(x => x.trim().toUpperCase()).filter(x => /^[A-Z0-9_-]{3,20}$/.test(x) && /\d/.test(x)))];
+    if (!found.length) { $("tmsg").innerHTML = `<span style="color:var(--bad)">Không tìm thấy mã học sinh nào (mã cần có chữ số, mỗi mã một ô hoặc một dòng).</span>`; return; }
+    const old = current.split(/[\s,;]+/).filter(Boolean), merged = [...new Set([...old, ...found])], added = merged.length - old.length;
+    if (!confirm(`Tìm thấy ${found.length} mã trong file (${added} mã mới). Bấm OK để thêm vào danh sách lớp ${code} (không xóa mã cũ).`)) { $("tmsg").textContent = "Đã hủy."; return; }
+    const r = await callApi("updateClassStudents", { code, studentCodes: merged.join(", ") });
+    $("tmsg").innerHTML = r.err ? `<span style="color:var(--bad)">${esc(r.err)}</span>` : `<span style="color:var(--ok)">✓ Lớp <b>${esc(code)}</b> hiện có ${merged.length} mã học sinh (thêm ${added}).</span>`;
+    refreshTeacherDashboard();
+  };
+  stuFileInput.click();
+}
