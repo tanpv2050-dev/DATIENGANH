@@ -38,3 +38,5 @@ $("atb").onclick = async e => {
   if (d && confirm("Xóa tài khoản " + d.dataset.d + "? Lớp và bài học của giáo viên vẫn được giữ.")) { const x = await callApi("adminDel", { email: d.dataset.d }); $("amsg").textContent = x.err || "Đã xóa tài khoản."; load(); }
 };
 $("aout").onclick = async () => { await callApi("logout"); authToken = ""; $("aDash").hidden = true; $("aLogin").hidden = false; $("aMsg").textContent = "Đã đăng xuất."; };
+
+if (getApiUrl() && !/[?&]setup=1/.test(location.search)) document.querySelector("#aLogin details").hidden = true;

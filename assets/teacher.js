@@ -1352,6 +1352,8 @@ renderGroupsBoard();
 renderJournals();
 initSubjectSelects();
 updateConnBadge();
+// Khung kết nối Apps Script chỉ hiện khi chưa cấu hình URL hoặc khi mở trang với ?setup=1
+$("connCard").style.display = (!getApiUrl() || /[?&]setup=1/.test(location.search)) ? "" : "none";
 if (!authToken) openLoginModal();
 
 /* ===== Nhập danh sách mã học sinh từ file (.xlsx, .csv, .txt): mỗi mã một ô/dòng ===== */

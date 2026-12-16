@@ -28,3 +28,6 @@ Học sinh vào `.../index.html`; liên kết nhanh theo lớp: `.../index.html#
 
 ## Tải giáo án PowerPoint (.pptx)
 Ở trang Giáo viên → Xưởng giáo án: chọn file .pptx. Đặt tiêu đề slide từ mới là “Vocabulary”, “Key Terms” hoặc “Từ vựng”; mỗi dòng `term – nghĩa` hoặc bảng 3 cột English | Vietnamese | Definition. Các slide Objectives, Sentence frames, Practice/Exercise được nhận diện tự động. Lưu vào lớp, học sinh bấm “Nghe tất cả từ mới” (đọc từng từ hai lần, có thể kèm định nghĩa).
+
+## Kết nối Apps Script
+URL `/exec` đặt trong `assets/config.js` (một lần cho mọi thiết bị). Trang Giáo viên và Quản trị tự ẩn khung kết nối khi đã có URL; cần chỉnh lại thì mở `teacher.html?setup=1` hoặc `admin.html?setup=1`.
