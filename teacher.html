@@ -45,11 +45,10 @@
   <h2>Cổng Đăng nhập &amp; Quản trị Giáo viên theo Môn học <span id="connStatus" class="badge"><span class="conn-dot" id="connDot"></span><span id="connText">Chế độ cục bộ</span></span></h2>
   <p class="mute">Mỗi tài khoản giáo viên gắn với <b>một môn giảng dạy</b> (VD: Hóa học, Toán, Vật lí, Sinh học, Tin học) và chỉ có thể đăng/cập nhật học liệu đúng môn mình phụ trách.</p>
   <details id="teacherDetails" open>
-    <summary><b>Mở / thu gọn bảng điều khiển</b></summary>
+    <summary><b>Mở / thu gọn bảng điều khiển &amp; kết nối Google Apps Script</b></summary>
 
-    <!-- Ẩn mặc định; quản trị mở bằng cách thêm #setup vào cuối địa chỉ trang (teacher.html#setup) -->
     <!-- Cấu hình kết nối GitHub Pages <-> Google Apps Script -->
-    <div class="card-mini" id="apiPanel" style="margin:12px 0;display:none">
+    <div class="card-mini" style="margin:12px 0">
       <b>Kết nối đồng bộ dữ liệu trực tuyến (GitHub Pages ↔ Google Apps Script)</b>
       <p class="mute">Để học sinh ở thiết bị khác truy cập được lớp học bằng Mã lớp / Mã học sinh, hãy dán URL Web App (<code>/exec</code>) từ Google Apps Script vào ô dưới đây (hoặc gắn sẵn trong biến <code>DEFAULT_API_URL</code> của file <code>index.html</code> trước khi đẩy lên GitHub).</p>
       <div class="row">
@@ -165,12 +164,15 @@
 </section><div id="teacherWork" hidden>
 <!-- 3. XƯỞNG GIÁO ÁN WORD -> ĐO TỶ LỆ 25-30% -> XUẤT PPTX -->
 <section id="studio">
-  <h2>Xưởng giáo án số: Tải Word (.docx) → Tính chuẩn 25–30% Tiếng Anh → Xuất PPTX</h2>
+  <h2>Xưởng giáo án số: Tải Word (.docx) hoặc PowerPoint (.pptx) → Tính chuẩn 25–30% Tiếng Anh → Xuất PPTX</h2>
   <p class="mute">Tải tệp giáo án Word (<code>.docx</code>). Trình duyệt tự động bóc tách trực tiếp trên máy (bảo mật tuyệt đối), tính tỷ lệ từ vựng/nội dung tiếng Anh (mục tiêu <b>25% – 30%</b>), đề xuất từ mới kèm bài tập và xuất file PowerPoint (<code>.pptx</code>) dạy trực tiếp trên lớp.</p>
 
   <div class="row">
     <label>Bước 1: Chọn file giáo án Word (.docx)
       <input type="file" id="docx" accept=".docx">
+    </label>
+    <label>Hoặc chọn giáo án PowerPoint (.pptx)
+      <input type="file" id="pptx" accept=".pptx">
     </label>
     <label id="unitWrap" hidden>Bước 2: Chọn bài / chủ đề trong giáo án
       <select id="unit"></select>

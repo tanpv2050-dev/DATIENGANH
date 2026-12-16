@@ -75,6 +75,7 @@ function renderLessonContent(title, text, vocabStr, exercises) {
   let html = `<h3>${esc(title)}</h3>`;
   if (vocabRows.length) {
     html += `<h4>A. Từ vựng mới chuyên ngành (Key Vocabulary)</h4>
+    <p style="display:flex;gap:8px;flex-wrap:wrap"><button class="go" id="vocAll">▶ Nghe tất cả từ mới</button><button id="vocAllDef">▶ Nghe từ + định nghĩa</button><button id="vocStop">⏹ Dừng</button></p>
     <div class="scroll"><table>
       <tr><th>Thuật ngữ tiếng Anh</th><th>Nghĩa tiếng Việt</th><th>Định nghĩa / Ngữ cảnh</th></tr>
       ${vocabRows.map(v => `<tr>
@@ -91,6 +92,13 @@ function renderLessonContent(title, text, vocabStr, exercises) {
   }
 
   $("rd").innerHTML = html;
+  if (vocabRows.length) {
+    const rows = [...$("rd").querySelectorAll("table tr")].slice(1);
+    const mk = withDef => vocabRows.flatMap((v, i) => { const el = rows[i], out = [{ text: v[0] || "", el }, { text: v[0] || "", el }]; if (withDef && v[2]) out.push({ text: v[2], el }); return out; }).filter(x => x.text);
+    $("vocAll").onclick = () => speakSeq(mk(false), 700);
+    $("vocAllDef").onclick = () => speakSeq(mk(true), 700);
+    $("vocStop").onclick = stopSeq;
+  }
   $("rd").onclick = e => {
     const btn = e.target.closest("[data-speak]");
     if (btn) speakEn(btn.dataset.speak);

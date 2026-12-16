@@ -335,3 +335,24 @@ document.addEventListener("selectionchange", () => {
 $("selbtn").onmousedown = e => e.preventDefault();
 $("selbtn").onclick = () => speakEn(selectedText);
 
+
+/* ===== Đọc tuần tự danh sách từ / câu (dùng cho "Nghe tất cả từ mới") ===== */
+let seqToken = 0;
+function stopSeq() { seqToken++; if ("speechSynthesis" in window) speechSynthesis.cancel(); document.querySelectorAll(".seq-on").forEach(x => x.classList.remove("seq-on")); }
+function speakSeq(items, pauseMs) {   // items: [{text, el?}]
+  if (!("speechSynthesis" in window)) { alert("Trình duyệt này chưa hỗ trợ đọc giọng nói."); return; }
+  stopSeq(); const my = seqToken; let i = 0;
+  const lang = $("voice") ? $("voice").value : "en-US", rate = $("rate") ? parseFloat($("rate").value) || 1 : 1;
+  const next = () => {
+    document.querySelectorAll(".seq-on").forEach(x => x.classList.remove("seq-on"));
+    if (my !== seqToken || i >= items.length) return;
+    const it = items[i++];
+    if (it.el) { it.el.classList.add("seq-on"); it.el.scrollIntoView({ block: "center", behavior: "smooth" }); }
+    const u = new SpeechSynthesisUtterance(it.text); u.lang = lang; u.rate = rate;
+    const v = speechSynthesis.getVoices().filter(x => x.lang.replace("_", "-") === lang);
+    const pv = v.find(x => /natural|google|samantha|daniel|jenny|aria/i.test(x.name)) || v[0]; if (pv) u.voice = pv;
+    u.onend = u.onerror = () => { if (my === seqToken) setTimeout(next, pauseMs || 600); };
+    speechSynthesis.speak(u);
+  };
+  next();
+}

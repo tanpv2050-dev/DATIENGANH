@@ -814,10 +814,6 @@ if (location.hash === "#login" || location.hash === "#teacher-login") {
   openLoginModal(false);
 }
 
-
-// Khung kết nối Apps Script được ẩn với giáo viên; quản trị mở bằng teacher.html#setup
-if (/setup/i.test(location.hash) && $("apiPanel")) $("apiPanel").style.display = "";
-
 $("saveApiBtn").onclick = async () => {
   const url = $("apiUrlInput").value.trim();
   if (url && !/^https:\/\/script\.google\.com\/macros\/s\/.+\/exec/.test(url)) {
@@ -1401,3 +1397,91 @@ function pickStudentFile(code, current) {
   };
   stuFileInput.click();
 }
+
+/* ============================================================================
+ * TẢI GIÁO ÁN POWERPOINT (.pptx): bóc từ mới, khung câu, mục tiêu, bài tập, ý chính
+ * Từ mới được đính kèm vào bài học và học sinh nghe được từng từ hoặc cả bộ từ mới.
+ * ============================================================================ */
+const A_NS = "http://schemas.openxmlformats.org/drawingml/2006/main";
+const P_RE = {
+  voc: /vocab|key terms?|new words?|key words?|từ (mới|vựng)|glossary|thuật ngữ|terminology/i,
+  frm: /sentence (frames?|starters?)|useful (phrases|expressions)|khung câu|mẫu câu|classroom english|phrases/i,
+  obj: /objectives?|mục tiêu|learning goals?|yêu cầu cần đạt|i can\b/i,
+  task: /practice|exercise|worksheet|quiz|your turn|exit ticket|homework|bài tập|task|reflection|check with|warm-?up/i
+};
+const P_NS = "http://schemas.openxmlformats.org/presentationml/2006/main";
+async function readPptxSlides(buf) {
+  const slides = [];
+  const txt = p => { let o = ""; for (const c of p.childNodes) { if (c.localName === "br") o += " "; else if (c.localName === "r" || c.localName === "fld") o += [...c.getElementsByTagNameNS(A_NS, "t")].map(t => t.textContent).join(""); } return o.replace(/\s+/g, " ").trim(); };
+  for (let n = 1; n <= 300; n++) {
+    let xml; try { xml = await unzipDocxXml(buf, `ppt/slides/slide${n}.xml`); } catch (_) { break; }
+    const doc = new DOMParser().parseFromString(xml, "application/xml"), tables = [], items = [];
+    for (const tbl of doc.getElementsByTagNameNS(A_NS, "tbl"))
+      tables.push([...tbl.getElementsByTagNameNS(A_NS, "tr")].map(tr => [...tr.getElementsByTagNameNS(A_NS, "tc")].map(tc => [...tc.getElementsByTagNameNS(A_NS, "p")].map(txt).filter(Boolean).join(" "))));
+    for (const sp of doc.getElementsByTagNameNS(P_NS, "sp")) {   // chỉ hộp chữ; bảng nằm trong graphicFrame
+      const ph = sp.getElementsByTagNameNS(P_NS, "ph")[0], pt = (ph && ph.getAttribute("type")) || "";
+      if (/^(ftr|sldNum|dt)$/.test(pt)) continue;
+      for (const p of sp.getElementsByTagNameNS(A_NS, "p")) {
+        const t = txt(p); if (!t) continue;
+        const sz = Math.max(0, ...[...p.getElementsByTagNameNS(A_NS, "rPr")].map(r => +r.getAttribute("sz") || 0));
+        items.push({ t, sz, title: /^(title|ctrTitle)$/.test(pt) });
+      }
+    }
+    const clean = items.filter(x => !/\|\s*\d+\s*$/.test(x.t));   // bỏ chân trang dạng "… | 4"
+    let ti = clean.findIndex(x => x.title);
+    if (ti < 0) { const m = Math.max(0, ...clean.map(x => x.sz)); ti = clean.findIndex(x => x.sz === m); }
+    if (ti < 0) ti = 0;
+    slides.push({ n, title: clean[ti] ? clean[ti].t : "", lines: clean.filter((_, i) => i !== ti).map(x => x.t), tables });
+  }
+  return slides;
+}
+function pptxToUnit(slides, fileName) {
+  const U = { title: (slides[0] && slides[0].title) || fileName.replace(/\.pptx$/i, ""), rawWords: 0, V: [], F: [], O: [], T: [], KP: [], A: [] };
+  const vocBlocks = [], isHdr = r => r.some(c => /english|term|word|từ|thuật ngữ|vietnam|nghĩa|meaning|việt/i.test(c));
+  slides.forEach((s, idx) => {
+    U.rawWords += [s.title, ...s.lines, ...s.tables.flat(2)].join(" ").split(/\s+/).filter(Boolean).length;
+    const lines = s.lines.map(x => x.replace(/^[•\-–·\d.)\s]+/, "").trim()).filter(Boolean);
+    if (idx === 0 && !s.tables.length && lines.length < 3) { if (s.title) U.title = [s.title, ...lines.slice(0, 1)].join(/[:：]$/.test(s.title) ? " " : " – "); return; }
+    if (P_RE.voc.test(s.title)) {
+      s.tables.forEach(t => { if (t.length) vocBlocks.push({ t: "tbl", rows: isHdr(t[0]) ? t : [["English", "Vietnamese", "Definition"], ...t] }); });
+      lines.forEach(l => {
+        const m = l.split(/\s+[–—-]\s+|\s*[:|]\s+|\t/).map(x => x.trim());
+        if (m.length >= 2) vocBlocks.push({ t: "p", s: m.slice(0, 3).join("|") });
+        else if (/[·,;]/.test(l) && l.split(/[·,;]/).length > 1) l.split(/[·,;]/).map(x => x.trim()).filter(Boolean).forEach(w => vocBlocks.push({ t: "p", s: w + "|" }));
+        else if (l.length < 60) vocBlocks.push({ t: "p", s: l + "|" });
+      });
+    } else if (P_RE.frm.test(s.title)) {
+      const it = lines.filter(x => x.length > 8); if (it.length) U.F.push({ g: s.title, it });
+    } else if (P_RE.obj.test(s.title)) {
+      U.O.push(...lines.filter(x => x.length > 10));
+    } else if (P_RE.task.test(s.title)) {
+      if (lines.length || s.tables.length) U.T.push({ h: s.title, it: lines, tb: s.tables });
+    } else {
+      U.KP.push(...lines.filter(x => x.length > 10));
+    }
+  });
+  U.V = parseVocabBlocks(vocBlocks);
+  U.rawWords = Math.max(U.rawWords, 200);
+  return U;
+}
+$("pptx").onchange = async e => {
+  const file = e.target.files[0]; if (!file) return;
+  $("smsg").textContent = "Đang đọc và bóc tách giáo án PowerPoint (.pptx)...";
+  try {
+    const slides = await readPptxSlides(await file.arrayBuffer());
+    if (!slides.length) throw new Error("không tìm thấy slide nào");
+    const u = pptxToUnit(slides, file.name);
+    parsedUnits = (u.V.length || u.F.length || u.T.length || u.KP.length) ? [u] : [];
+  } catch (err) {
+    parsedUnits = [];
+    $("smsg").innerHTML = `<span style="color:var(--bad)">Lỗi đọc file: ${esc(err.message)}. Vui lòng chọn đúng tệp .pptx (không phải .ppt).</span>`;
+    return;
+  }
+  if (!parsedUnits.length) { $("unitWrap").hidden = true; $("bsel").hidden = true; $("smsg").textContent = "Không tìm thấy nội dung giáo án trong tệp này."; return; }
+  const u = parsedUnits[0];
+  $("unitWrap").hidden = false; $("bsel").hidden = false;
+  $("unit").innerHTML = `<option value="0">${esc(u.title)} (${u.V.length} từ mới · ${u.F.flatMap(g => g.it).length} khung câu · ${u.T.length} bài tập)</option>`;
+  $("smsg").innerHTML = u.V.length
+    ? `Đã đọc ${u.V.length} từ mới từ PowerPoint. Bấm “Phân tích &amp; Đề xuất…”, chọn từ rồi “Lưu học liệu vào lớp”: học sinh sẽ nghe được từng từ hoặc cả bộ từ mới.`
+    : `<span style="color:var(--warn,#a60)">Chưa thấy slide từ mới. Đặt tiêu đề slide là “Vocabulary”, “Key Terms” hoặc “Từ vựng”, mỗi dòng dạng <b>term – nghĩa</b> hoặc dùng bảng 3 cột English | Vietnamese | Definition.</span>`;
+};

@@ -104,3 +104,5 @@ summary{cursor:pointer;padding:4px 0;user-select:none}
 
 .portalnav{display:flex;gap:6px;justify-content:center;padding:10px;background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30}.portalnav a{padding:6px 16px;border-radius:999px;color:var(--ink);text-decoration:none;font-weight:600;border:1px solid var(--line)}.portalnav a[aria-current=page]{background:var(--teal);color:#fff;border-color:var(--teal)}
 .kpi{display:flex;gap:12px;flex-wrap:wrap}.kpi div{flex:1 1 140px;border:1px solid var(--line);border-radius:10px;padding:10px}.kpi strong{font-size:1.6rem}
+
+.seq-on{background:#ffe9a8;outline:2px solid #e0a800;border-radius:6px}

@@ -25,3 +25,6 @@ Học sinh vào `.../index.html`; liên kết nhanh theo lớp: `.../index.html#
 - Âm thanh dùng giọng đọc có sẵn trong điện thoại/máy tính (Web Speech API), không cần tệp mp3; cần trình duyệt có giọng English.
 - Khi chưa gắn URL Apps Script, hệ thống chạy thử trong trình duyệt (không dùng cho lớp thật, cổng Quản trị cần Apps Script).
 - Sau khi sửa `Code.gs`, phải Deploy lại bản mới (Manage deployments → Edit → New version).
+
+## Tải giáo án PowerPoint (.pptx)
+Ở trang Giáo viên → Xưởng giáo án: chọn file .pptx. Đặt tiêu đề slide từ mới là “Vocabulary”, “Key Terms” hoặc “Từ vựng”; mỗi dòng `term – nghĩa` hoặc bảng 3 cột English | Vietnamese | Definition. Các slide Objectives, Sentence frames, Practice/Exercise được nhận diện tự động. Lưu vào lớp, học sinh bấm “Nghe tất cả từ mới” (đọc từng từ hai lần, có thể kèm định nghĩa).
