@@ -2,429 +2,98 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<title>STEM-CLIL Digital Learning Hub</title>
-<meta name="claude:search" content="Trang học liệu song ngữ Anh–Việt cho giáo viên và học sinh THPT: thiết kế bài CLIL bốn mức, phòng thuật ngữ có giọng đọc, flashcard và quiz chấm riêng điểm nội dung và điểm tiếng Anh cho bảy môn.">
+<title>STEM-CLIL – Cổng Học sinh</title>
+<meta name="description" content="Cổng học sinh STEM-CLIL: vào lớp bằng mã lớp hoặc mã học sinh, học từ mới có âm thanh, làm quiz.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap">
-<style>
-:root{--bg:#f1f5f7;--card:#fff;--ink:#12202b;--mute:#52636f;--line:#cfdbe2;--teal:#0f766e;--amber:#f2a900;--soft:#dff1ee;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1a22;--card:#16262f;--ink:#e8f0f3;--mute:#9bb0ba;--line:#2a4350;--teal:#3fc2b3;--amber:#f5b82e;--soft:#183a3a}}
-:root[data-theme="dark"]{--bg:#0e1a22;--card:#16262f;--ink:#e8f0f3;--mute:#9bb0ba;--line:#2a4350;--teal:#3fc2b3;--amber:#f5b82e;--soft:#183a3a}
-*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Be Vietnam Pro",system-ui,sans-serif}
-main{max-width:920px;margin:0 auto;padding:16px}
-h1{font-size:clamp(1.6rem,5vw,2.4rem);line-height:1.15;margin:.3em 0 .2em;font-weight:800}
-h2{font-size:1.2rem;margin:0 0 .6em}
-p{margin:.3em 0}.mute{color:var(--mute)}
-.tabs{display:flex;gap:8px;overflow-x:auto;padding:10px 0}
-button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:8px 14px}
-button:focus-visible,select:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
-.tabs button[aria-pressed=true]{background:var(--teal);color:#fff;border-color:var(--teal)}
-button.go{background:var(--amber);color:#12202b;border-color:var(--amber);font-weight:600}
-section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin:14px 0}
-.row{display:flex;flex-wrap:wrap;gap:12px}.row>label{flex:1 1 150px;font-size:.9rem;color:var(--mute)}
-select{width:100%;font:inherit;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
-.out{background:var(--soft);border-radius:10px;padding:12px 16px;margin-top:12px}.out ul{margin:.2em 0;padding-left:1.2em}
-.fc{min-height:180px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:6px;width:100%;font-size:1.1rem;border-width:2px}
-.fc b{font-size:1.8rem}
-.opt{display:block;width:100%;text-align:left;margin:6px 0}
-.ok{border-color:var(--teal);background:var(--soft)}.bad{border-color:#c0392b}
-.score{display:flex;gap:12px;flex-wrap:wrap}.score div{flex:1 1 140px;border:1px solid var(--line);border-radius:10px;padding:10px}
-.score strong{font-size:1.5rem}
-table{width:100%;border-collapse:collapse}td,th{padding:6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
-.scroll{overflow-x:auto}
-[hidden]{display:none!important}
-input,textarea{width:100%;font:inherit;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
-details label{display:block;margin:8px 0;color:var(--mute);font-size:.9rem}
-summary{cursor:pointer;padding:4px 0}
-.en:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
-h3{font-size:1.05rem;margin:1em 0 .4em}
-.en{cursor:pointer;text-decoration:underline dotted var(--mute);text-underline-offset:4px}
-#selbtn{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:5;background:var(--amber);color:#12202b;font-weight:600;border-color:var(--amber);box-shadow:0 4px 16px rgba(0,0,0,.3)}
-</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
+<nav class="portalnav" aria-label="Cổng truy cập"><a href="index.html" aria-current="page">Học sinh</a><a href="teacher.html">Giáo viên</a><a href="admin.html">Quản trị</a></nav>
 <main>
-<h1>STEM-CLIL Digital Learning Hub</h1>
-<p class="mute">Nội dung chuyên môn là chính, tiếng Anh là công cụ hỗ trợ. Chọn môn để bắt đầu.</p>
+
+<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap">
+  <div>
+    <h1>STEM-CLIL Digital Learning Hub</h1>
+    <p class="mute">Lấy <b>Content First</b> làm trọng tâm, tích hợp hợp lý <b>25% – 30% tiếng Anh</b> (từ vựng chuyên ngành, khung câu giao tiếp &amp; bài tập thực hành) vào học liệu điện tử và bài giảng trình chiếu.</p>
+  </div>
+  
+</div>
+
 <div class="tabs" id="tabs" role="group" aria-label="Chọn môn học"></div>
 
-<div class="row"><label>Giọng đọc<select id="voice"><option value="en-US">American English</option><option value="en-GB">British English</option></select></label>
-<label>Tốc độ<select id="rate"><option value="1">Bình thường</option><option value=".7">Chậm</option><option value=".5">Rất chậm</option></select></label></div>
-<p class="mute">Chạm vào từ tiếng Anh có gạch chân chấm để nghe từ đó. Bôi đen cụm từ hoặc đoạn rồi bấm “Nghe đoạn đã chọn”, hoặc bấm 🔊 để nghe cả đoạn.</p>
-<section><h2>Vào lớp học</h2>
-<div class="row"><label>Mã lớp (không cần đăng nhập)<input id="code" maxlength="10" autocomplete="off"></label></div>
-<p><button class="go" id="join">Vào lớp</button> <span id="cmsg" class="mute" aria-live="polite"></span></p>
-<select id="lsel" hidden aria-label="Chọn bài học"></select></section>
-<section><h2>Đọc và nghe</h2><div id="rd"></div></section>
-<section><details><summary><b>Khu vực giáo viên</b></summary>
-<div id="tlog"><div class="row"><label>Email<input id="em" type="email" autocomplete="username"></label><label>Mật khẩu<input id="pw" type="password" autocomplete="current-password"></label><label>Mã đăng ký (chỉ khi tạo tài khoản)<input id="rk"></label></div>
-<p><button class="go" id="bin">Đăng nhập</button> <button id="breg">Tạo tài khoản</button></p></div>
-<div id="tpan" hidden>
-<h3>Lớp của tôi</h3><label>Tên lớp<input id="cn" placeholder="11B10 – Tin học"></label><p><button id="bcls">Tạo lớp</button></p>
-<div class="scroll"><table id="tcls"></table></div>
-<h3>Thêm bài học</h3><div class="row"><label>Lớp<select id="lcls"></select></label><label>Môn<select id="lsub"></select></label></div>
-<label>Tiêu đề<input id="lti"></label><label>Nội dung tiếng Anh (mỗi đoạn một dòng)<textarea id="ltx" rows="5"></textarea></label><label>Từ vựng (mỗi dòng: term|nghĩa|IPA)<textarea id="lvo" rows="4"></textarea></label>
-<p><button class="go" id="bles">Lưu bài học</button> <button id="bout">Đăng xuất</button></p><div class="scroll"><table id="tles"></table></div></div>
-<p id="tmsg" class="mute" aria-live="polite"></p></details></section>
-<button id="selbtn" hidden>🔊 Nghe đoạn đã chọn</button>
-<section id="designer">
-<h2>Thiết kế bài CLIL</h2>
 <div class="row">
-<label>Chủ đề<select id="topic"></select></label>
-<label>Mức CLIL<select id="lvl"><option value="1">1 – Lồng ghép thuật ngữ</option><option value="2">2 – Một phần bằng tiếng Anh</option><option value="3">3 – Dự án bằng tiếng Anh</option><option value="4">4 – Cả tiết bằng tiếng Anh</option></select></label>
-<label>Trình độ tiếng Anh<select id="eng"><option value="A2">A2 – cơ bản</option><option value="B1" selected>B1 – trung cấp</option><option value="B2">B2 – khá</option></select></label>
-<label>Thời lượng<select id="dur"><option>15</option><option selected>45</option><option>90</option></select></label>
+  <label>Giọng đọc tiếng Anh
+    <select id="voice">
+      <option value="en-US">American English (Anh – Mỹ)</option>
+      <option value="en-GB">British English (Anh – Anh)</option>
+    </select>
+  </label>
+  <label>Tốc độ đọc
+    <select id="rate">
+      <option value="1">1.0x – Bình thường</option>
+      <option value="0.8">0.8x – Hơi chậm</option>
+      <option value="0.65">0.65x – Chậm (Luyện phát âm)</option>
+    </select>
+  </label>
 </div>
-<p><button class="go" id="gen">Tạo khung bài học</button></p>
-<div id="plan" class="out" aria-live="polite">Chọn thông số rồi bấm “Tạo khung bài học”.</div>
+<p class="mute">Mẹo: Chạm vào bất kỳ từ tiếng Anh có gạch chấm để nghe phát âm; bôi đen cả cụm từ để hiện nút <b>“🔊 Nghe đoạn đã chọn”</b>.</p>
+
+<!-- 1. CỔNG HỌC SINH (KHÔNG CẦN TÀI KHOẢN) -->
+<section id="studentPortal">
+  <h2>Cổng vào học cho Học sinh <span class="badge ok">Không cần tài khoản</span></h2>
+  <p class="mute">Học sinh chỉ cần nhập <b>Mã lớp</b> (VD: <code>11H1</code>) hoặc <b>Mã học sinh / SBD</b> (VD: <code>11H1-05</code> hoặc mã HS có trong danh sách lớp) để mở học liệu của lớp.</p>
+  <div class="row">
+    <label>Mã lớp hoặc Mã học sinh
+      <input id="code" maxlength="20" placeholder="Nhập mã lớp (VD: 11H1) hoặc mã học sinh (VD: 11H1-05)" autocomplete="off">
+    </label>
+    <div style="flex:0 0 auto">
+      <button class="go" id="join">Vào lớp học</button>
+    </div>
+  </div>
+  <p id="cmsg" class="mute" aria-live="polite" style="margin-top:8px"></p>
+  <div id="lessonPickerWrap" hidden style="margin-top:10px">
+    <label>Chọn bài học điện tử của lớp
+      <select id="lsel" aria-label="Chọn bài học"></select>
+    </label>
+  </div>
 </section>
 
-<section id="studio">
-<h2>Xưởng giáo án: từ file Word đến bài học và bài trình chiếu</h2>
-<p class="mute">Tải giáo án .docx. Trình duyệt tự đọc file ngay trên máy (không gửi đi đâu), tìm từ vựng, khung câu, tiến trình và phiếu bài tập, rồi đề xuất phần phù hợp với mức CLIL, trình độ và thời lượng chọn ở mục “Thiết kế bài CLIL” phía trên.</p>
-<label>File giáo án (.docx)<input type="file" id="docx" accept=".docx"></label>
-<label>Hoặc: bài giảng PowerPoint có sẵn (.pptx), để trình chiếu và nghe đọc<input type="file" id="pptx" accept=".pptx"></label>
-<label>Bài/chủ đề trong file<select id="unit" hidden></select></label>
-<p><button class="go" id="bsel" hidden>Đề xuất nội dung</button></p>
-<div id="pick" class="out" hidden></div>
-<p id="pbtn" hidden><button class="go" id="bshow">Trình chiếu</button> <button id="bppt">Tải PowerPoint</button> <button id="bsave">Lưu vào lớp</button></p>
-<p id="smsg" class="mute" aria-live="polite"></p></section>
-<div id="pres" hidden></div>
+<!-- 2. HỌC LIỆU ĐIỆN TỬ & BÀI TẬP TƯƠNG TÁC -->
+<section id="studyArea">
+  <h2>Học liệu điện tử: Từ mới, Ngữ cảnh &amp; Bài tập <span id="lessonRatioBadge" class="badge">Mẫu môn học</span></h2>
+  <div id="rd"></div>
+  <div id="lessonExArea" style="margin-top:14px"></div>
+</section>
 
+
+
+
+<!-- 5. PHÒNG THUẬT NGỮ SONG NGỮ & FLASHCARD -->
 <section>
-<h2>Phòng thuật ngữ song ngữ</h2>
-<button class="fc" id="card" aria-label="Thẻ thuật ngữ, bấm để lật"></button>
-<p style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button id="prev">Thẻ trước</button><button id="next">Thẻ sau</button><button id="shuf">Thẻ ngẫu nhiên</button><button class="go" id="say">Nghe</button></p>
-<div class="scroll"><table id="tbl"></table></div>
+  <h2>Phòng thuật ngữ song ngữ (Flashcard &amp; Bảng tra cứu)</h2>
+  <button class="fc" id="card" aria-label="Thẻ thuật ngữ, bấm để lật"></button>
+  <p style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+    <button id="prev">◀ Thẻ trước</button>
+    <button id="next">Thẻ sau ▶</button>
+    <button id="shuf">🔀 Ngẫu nhiên</button>
+    <button class="go" id="say">🔊 Nghe phát âm</button>
+  </p>
+  <div class="scroll" style="margin-top:10px"><table id="tbl"></table></div>
 </section>
 
+<!-- 6. LUYỆN TẬP QUIZ TÁCH ĐIỂM NỘI DUNG & TIẾNG ANH -->
 <section>
-<h2>Quiz</h2>
-<div id="quiz"></div>
-<div class="score" id="score"></div>
-<p class="mute">Điểm nội dung và điểm tiếng Anh được ghi riêng, để hạn chế tiếng Anh không làm sai lệch đánh giá chuyên môn.</p>
+  <h2>Luyện tập &amp; Đánh giá năng lực (Tách điểm Nội dung &amp; Tiếng Anh)</h2>
+  <div id="quiz"></div>
+  <div class="score" id="score"></div>
+  <p class="mute">Điểm kiến thức bộ môn và điểm thuật ngữ tiếng Anh được ghi nhận độc lập, bảo đảm đánh giá công bằng năng lực khoa học của học sinh.</p>
 </section>
-
-<section>
-<h2>Về bản MVP này</h2>
-<p class="mute">Đây là giai đoạn 1 (website học liệu). Giọng đọc dùng bộ đọc của trình duyệt; tiến độ lưu trên thiết bị này. Nội dung mẫu là 8 thuật ngữ mỗi môn (56 thuật ngữ), riêng Tin học đối chiếu với tài liệu tập huấn của Bộ GD&amp;ĐT; giáo viên cần kiểm chứng trước khi dùng trên lớp. Worksheet nộp bài, dashboard và trợ lý AI thuộc giai đoạn 2–3 và cần backend bảo mật, không đặt API key trên GitHub Pages.</p>
-</section>
+<button id="selbtn" hidden>🔊 Nghe đoạn đã chọn</button>
+<p class="mute" style="text-align:center">Giáo viên? <a href="teacher.html">Vào cổng Giáo viên</a></p>
 </main>
-<script>
-const D={
-"Toán":{en:"Mathematics",topic:["Functions and graphs","Vectors in the plane","Probability","Limits and integrals"],t:[
-["function","hàm số","/ˈfʌŋkʃən/","A rule that gives exactly one output for each input.","Each value of x gives one value of y."],
-["derivative","đạo hàm","/dɪˈrɪvətɪv/","The rate of change of a function at a point.","The derivative of x² is 2x."],
-["vector","vectơ","/ˈvektər/","A quantity with both magnitude and direction.","A vector can describe a displacement."],
-["probability","xác suất","/ˌprɒbəˈbɪləti/","A number from 0 to 1 that measures how likely an event is.","The probability of a fair coin landing heads is 0.5."],
-["limit","giới hạn","/ˈlɪmɪt/","The value that a function approaches as the input gets close to a number.","The limit of 1/x as x gets very large is 0."],
-["integral","tích phân","/ˈɪntɪɡrəl/","A value that measures the area under a curve.","We use an integral to find the area under the graph."],
-["sequence","dãy số","/ˈsiːkwəns/","A list of numbers that follow a rule.","The numbers 2, 4, 6, 8 form a sequence."],
-["standard deviation","độ lệch chuẩn","/ˌstændəd ˌdiːviˈeɪʃn/","A number that shows how spread out the data are.","A small standard deviation means the data are close to the mean."]]},
-"Vật lí":{en:"Physics",topic:["Motion","Force and Newton's laws","Energy","Waves and electricity"],t:[
-["force","lực","/fɔːrs/","A push or pull that can change the motion of an object.","Force equals mass times acceleration."],
-["velocity","vận tốc","/vəˈlɒsəti/","The speed of an object in a given direction.","The velocity of the car is 20 m/s north."],
-["acceleration","gia tốc","/əkˌseləˈreɪʃn/","The rate at which velocity changes.","Gravity gives a falling object constant acceleration."],
-["energy","năng lượng","/ˈenərdʒi/","The ability to do work.","Kinetic energy depends on mass and speed."],
-["momentum","động lượng","/məˈmentəm/","The product of an object's mass and velocity.","A heavy truck has more momentum than a bicycle at the same speed."],
-["wave","sóng","/weɪv/","A disturbance that carries energy from one place to another.","Sound is a wave that travels through air."],
-["electric current","dòng điện","/ɪˈlektrɪk ˈkʌrənt/","The flow of electric charge.","An electric current flows when the circuit is closed."],
-["electric field","điện trường","/ɪˈlektrɪk fiːld/","The region around a charge where other charges feel a force.","A charged particle moves in an electric field."]]},
-"Hóa học":{en:"Chemistry",topic:["Atomic structure","Chemical bonding","Chemical reactions","Acids and solutions"],t:[
-["atom","nguyên tử","/ˈætəm/","The smallest unit of an element.","An atom has a nucleus and electrons."],
-["molecule","phân tử","/ˈmɒlɪkjuːl/","Two or more atoms joined by chemical bonds.","A water molecule contains two hydrogen atoms and one oxygen atom."],
-["chemical reaction","phản ứng hóa học","/ˈkemɪkl riˈækʃn/","A process in which substances change into new substances.","Rusting is a slow chemical reaction."],
-["catalyst","chất xúc tác","/ˈkætəlɪst/","A substance that speeds up a reaction and is not used up.","A catalyst lowers the activation energy."],
-["acid","axit","/ˈæsɪd/","A substance that releases hydrogen ions in water.","Hydrochloric acid is a strong acid."],
-["ion","ion","/ˈaɪən/","An atom or group of atoms with an electric charge.","A sodium atom loses one electron to form a sodium ion."],
-["solution","dung dịch","/səˈluːʃn/","A mixture in which one substance is completely dissolved in another.","Salt water is a solution of salt in water."],
-["periodic table","bảng tuần hoàn","/ˌpɪəriˈɒdɪk ˈteɪbl/","A table that arranges the elements by atomic number.","Elements in the same group of the periodic table have similar properties."]]},
-"Sinh học":{en:"Biology",topic:["The cell","Genetics","Ecosystems","Evolution"],t:[
-["cell","tế bào","/sel/","The basic structural and functional unit of living things.","Plant cells have a cell wall."],
-["DNA","ADN","/ˌdiː en ˈeɪ/","The molecule that carries genetic information.","DNA is shaped like a double helix."],
-["photosynthesis","quang hợp","/ˌfəʊtəʊˈsɪnθəsɪs/","The process plants use to make food from light, water and carbon dioxide.","Photosynthesis happens in chloroplasts."],
-["ecosystem","hệ sinh thái","/ˈiːkəʊsɪstəm/","A community of living things and their environment.","A pond is a small ecosystem."],
-["gene","gen","/dʒiːn/","A section of DNA that carries the instructions for a trait.","A gene can influence eye colour."],
-["enzyme","enzim","/ˈenzaɪm/","A protein that speeds up a chemical reaction in living things.","An enzyme in saliva helps break down starch."],
-["mitosis","nguyên phân","/maɪˈtəʊsɪs/","Cell division that produces two identical cells.","Mitosis helps the body grow and repair itself."],
-["natural selection","chọn lọc tự nhiên","/ˌnætʃrəl sɪˈlekʃn/","The process in which organisms that suit their environment survive and reproduce more.","Natural selection can change a population over many generations."]]},
-"Tin học":{en:"Computer Science",topic:["Algorithms","Programming basics","Databases and SQL","Arrays and sorting","AI and machine learning"],t:[
-["algorithm","thuật toán","/ˈælɡərɪðəm/","A finite sequence of steps that solves a problem.","Binary search is a fast algorithm for sorted data."],
-["variable","biến","/ˈveəriəbl/","A named place in memory that stores a value.","The variable count stores the number of students."],
-["loop","vòng lặp","/luːp/","A structure that repeats instructions.","Use a loop to read all the numbers."],
-["database","cơ sở dữ liệu","/ˈdeɪtəbeɪs/","An organised collection of data that can be searched and updated.","The school keeps student records in a database."],
-["query","truy vấn","/ˈkwɪəri/","A request for specific information from a database.","We write a SELECT statement to run a query."],
-["array","mảng","/əˈreɪ/","An ordered collection of elements that share one name.","An array can store the scores of forty students."],
-["bubble sort","sắp xếp nổi bọt","/ˈbʌbl sɔːt/","A sorting method that repeatedly swaps neighbouring elements that are in the wrong order.","After each pass of bubble sort, the largest value moves to the end."],
-["machine learning","học máy","/məˈʃiːn ˈlɜːnɪŋ/","A way for computers to learn patterns from data.","A spam filter uses machine learning to find unwanted emails."]]},
-"Công nghệ":{en:"Technology",topic:["Electric circuits","Sensors and control","Engineering design","Energy and environment"],t:[
-["circuit","mạch điện","/ˈsɜːkɪt/","A closed path along which electric current flows.","The lamp lights when the circuit is closed."],
-["sensor","cảm biến","/ˈsensər/","A device that detects changes in the environment.","A light sensor turns on the street lamp at night."],
-["robot","rô-bốt","/ˈrəʊbɒt/","A machine that can carry out tasks automatically.","The robot follows a black line."],
-["prototype","bản mẫu","/ˈprəʊtətaɪp/","A first model used to test a design.","We tested the prototype before production."],
-["voltage","điện áp","/ˈvəʊltɪdʒ/","The electrical force that pushes current through a circuit.","A battery provides the voltage for the circuit."],
-["resistor","điện trở","/rɪˈzɪstə/","A component that limits the flow of current.","We add a resistor to protect the LED."],
-["microcontroller","vi điều khiển","/ˌmaɪkrəʊkənˈtrəʊlə/","A small computer on a single chip that controls a device.","The microcontroller reads the sensor and turns on the motor."],
-["renewable energy","năng lượng tái tạo","/rɪˈnjuːəbl ˈenədʒi/","Energy from sources that are naturally replaced, such as the sun and wind.","Solar panels produce renewable energy."]]},
-"Ngữ văn":{en:"Literature",topic:["Theme and character","Figurative language","Plot and setting","Bilingual presentation"],t:[
-["theme","chủ đề","/θiːm/","The central idea of a text.","The theme of the story is sacrifice."],
-["character","nhân vật","/ˈkærəktər/","A person or figure who appears in a story.","The main character changes by the end."],
-["metaphor","ẩn dụ","/ˈmetəfɔːr/","A comparison saying one thing is another.","“Time is a river” is a metaphor."],
-["narrator","người kể chuyện","/nəˈreɪtər/","The voice that tells the story.","The narrator speaks in the first person."],
-["plot","cốt truyện","/plɒt/","The series of events in a story.","The plot builds to a surprising ending."],
-["setting","bối cảnh","/ˈsetɪŋ/","The time and place of a story.","The setting of the novel is a village in the 1940s."],
-["simile","so sánh","/ˈsɪməli/","A comparison that uses “like” or “as”.","“Her smile is as bright as the sun” is a simile."],
-["symbol","biểu tượng","/ˈsɪmbl/","An object or image that stands for a larger idea.","A dove is often a symbol of peace."]]}
-};
-const L={
-1:["Giáo viên dạy bằng tiếng Việt, chỉ nêu thuật ngữ và câu lệnh ngắn bằng tiếng Anh.","Vocabulary integration"],
-2:["Một hoạt động chính (khởi động hoặc ôn tập) tiến hành bằng tiếng Anh.","Partial English"],
-3:["Học sinh làm sản phẩm theo nhóm và trình bày ngắn bằng tiếng Anh.","English project"],
-4:["Cả tiết bằng tiếng Anh, tiếng Việt chỉ dùng để gỡ khó khi cần.","Full English lesson"]};
-const SUP={A2:"Câu ngắn (≤8 từ), có sẵn khung câu và chú thích tiếng Việt cho thuật ngữ.",B1:"Câu vừa phải, khung câu gợi ý, tiếng Việt khi học sinh vướng.",B2:"Câu đầy đủ, học sinh tự diễn đạt, hỗ trợ tiếng Việt tối thiểu."};
-const SPLIT={15:[2,7,4,2],45:[7,20,11,7],90:[14,40,22,14]};   // khởi động, khám phá, luyện tập, đánh giá: cộng đủ số phút
-const $=id=>document.getElementById(id);
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-function ls(k,d){try{return JSON.parse(localStorage.getItem(k)||"")||d}catch(e){return d}}
-let store=ls("clilHub",{});
-let sub=Object.keys(D).includes(store.last)?store.last:Object.keys(D)[0],idx=0,flip=false;
-let tok="",cur=[],selTxt="",qi=0,qs=[],sc={content:[0,0],lang:[0,0]};
-function save(){store.last=sub;try{localStorage.setItem("clilHub",JSON.stringify(store))}catch(e){}}
-const N=()=>D[sub].t.length;
-
-function tabs(){$("tabs").innerHTML="";Object.keys(D).forEach(k=>{const b=document.createElement("button");b.textContent=k+" · "+D[k].en;b.setAttribute("aria-pressed",k===sub);b.onclick=()=>{sub=k;idx=0;flip=false;save();render()};$("tabs").append(b)})}
-function render(){tabs();const d=D[sub];
-$("topic").innerHTML=d.topic.map(x=>`<option>${esc(x)}</option>`).join("");
-$("plan").textContent="Chọn thông số rồi bấm “Tạo khung bài học”.";card();
-$("tbl").innerHTML="<tr><th>Thuật ngữ</th><th>Nghĩa</th><th>IPA</th><th>Ví dụ</th></tr>"+d.t.map(r=>`<tr><td class="en" tabindex="0">${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td class="en" tabindex="0">${esc(r[4])}</td></tr>`).join("");
-quiz();if(!cur.length)defRead()}
-function card(){const r=D[sub].t[idx];$("card").innerHTML=(flip?`<b>${esc(r[1])}</b><span>${esc(r[3])}</span><i>${esc(r[4])}</i>`:`<b>${esc(r[0])}</b><span>${esc(r[2])}</span><span class="mute">Bấm để xem nghĩa</span>`)+`<span class="mute">${idx+1}/${N()}</span>`}
-function say(txt){if(!("speechSynthesis" in window)){alert("Trình duyệt này chưa hỗ trợ giọng đọc.");return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(txt),lg=$("voice").value;u.lang=lg;u.rate=+$("rate").value;const vs=speechSynthesis.getVoices().filter(v=>v.lang.replace("_","-")===lg);const v=vs.find(x=>/natural|google|samantha|daniel/i.test(x.name))||vs[0];if(v)u.voice=v;speechSynthesis.speak(u)}
-$("card").onclick=()=>{flip=!flip;card()};
-$("next").onclick=()=>{idx=(idx+1)%N();flip=false;card()};
-$("prev").onclick=()=>{idx=(idx+N()-1)%N();flip=false;card()};
-$("shuf").onclick=()=>{idx=Math.floor(Math.random()*N());flip=false;card()};
-$("say").onclick=()=>{const r=D[sub].t[idx];say(r[0]+". ... "+r[0]+". "+r[4])};
-$("gen").onclick=()=>{const d=D[sub],t=esc($("topic").value),l=$("lvl").value,e=$("eng").value,m=+$("dur").value,w=d.t.map(r=>r[0]),p=SPLIT[m]||SPLIT[45];
-$("plan").innerHTML=`<p><b>${d.en} – ${t}</b> · ${L[l][1]} · ${e} · ${m} phút</p>
-<p><b>Mục tiêu nội dung:</b> học sinh giải thích được và vận dụng được các khái niệm của chủ đề “${t}”.</p>
-<p><b>Mục tiêu ngôn ngữ:</b> nghe, đọc và dùng đúng các thuật ngữ <i>${w.slice(0,6).join(", ")}</i> trong câu có ngữ cảnh.</p>
-<p><b>Cách tổ chức:</b> ${L[l][0]}</p><p><b>Mức hỗ trợ:</b> ${SUP[e]}</p>
-<p><b>Khung câu:</b></p><ul><li>${w[0]} is …</li><li>I think … because …</li><li>The ${w[1]} of … is …</li></ul>
-<p><b>Classroom English:</b> “Please open your worksheet.” · “Discuss with your partner.” · “Can you say that again?”</p>
-<p><b>Hoạt động gợi ý:</b></p><ul><li>Khởi động (${p[0]}′): nghe và nhắc lại thuật ngữ, ghép thuật ngữ với nghĩa.</li><li>Khám phá (${p[1]}′): ${+l<3?"giáo viên minh họa, học sinh trả lời câu hỏi gợi mở":"nhóm tìm hiểu và chuẩn bị sản phẩm"}.</li><li>Luyện tập (${p[2]}′): phiếu học tập có khung câu.</li><li>Đánh giá và phản tư (${p[3]}′): quiz hai điểm, học sinh viết một câu về điều mình hiểu.</li></ul>
-<p class="mute">Khung này sinh theo mẫu, giáo viên cần chỉnh theo nội dung SGK và kiểm chứng trước khi dùng.</p>`};
-
-function quiz(){const T=D[sub].t;qs=[];T.forEach((r,i)=>{
-const opts=f=>shuf([f(r),...shuf(T.filter((_,j)=>j!==i)).slice(0,3).map(f)]);
-qs.push({k:"lang",q:`Nghĩa tiếng Việt của “${esc(r[0])}” là gì?`,a:r[1],o:opts(x=>x[1])});
-qs.push({k:"content",q:`Thuật ngữ nào ứng với định nghĩa: “${esc(r[3])}”`,a:r[0],o:opts(x=>x[0])})});
-qs=shuf(qs);qi=0;sc={content:[0,0],lang:[0,0]};ask()}
-function ask(){if(qi>=qs.length){$("quiz").innerHTML="<p>Đã hết câu hỏi.</p><button class='go' id='again'>Làm lại</button>";$("again").onclick=quiz;return showScore()}
-const q=qs[qi];$("quiz").innerHTML=`<p><b>Câu ${qi+1}/${qs.length}</b> · ${q.k==="lang"?"Tiếng Anh":"Nội dung"}</p><p>${q.q}</p>`;
-q.o.forEach(x=>{const b=document.createElement("button");b.className="opt";b.textContent=x;b.onclick=()=>{const ok=x===q.a;sc[q.k][1]++;if(ok)sc[q.k][0]++;
-store[sub]={content:sc.content,lang:sc.lang};save();
-b.classList.add(ok?"ok":"bad");[...$("quiz").querySelectorAll(".opt")].forEach(y=>{y.disabled=true;if(y.textContent===q.a)y.classList.add("ok")});
-const n=document.createElement("p");n.innerHTML=ok?"Đúng.":`Chưa đúng. Đáp án: <b>${esc(q.a)}</b>.`;$("quiz").append(n);
-const c=document.createElement("button");c.className="go";c.textContent="Câu tiếp";c.onclick=()=>{qi++;ask()};$("quiz").append(c);c.focus();showScore()};$("quiz").append(b)});showScore()}
-function showScore(){const s=store[sub]||{content:[0,0],lang:[0,0]};const c=sc.content[1]?sc.content:s.content,l=sc.lang[1]?sc.lang:s.lang;
-$("score").innerHTML=`<div>Điểm nội dung<br><strong>${c[0]}/${c[1]}</strong></div><div>Điểm tiếng Anh<br><strong>${l[0]}/${l[1]}</strong></div>`}
-
-const API_URL="";
-async function sha(s){return[...new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s)))].map(b=>b.toString(16).padStart(2,"0")).join("")}
-async function api(a,d={}){
-if(API_URL){try{const r=await fetch(API_URL,{method:"POST",body:JSON.stringify({a,token:tok,...d})});return await r.json()}catch(e){return{err:"Không kết nối được máy chủ."}}}
-// Chế độ thử nghiệm (chưa có API_URL): dữ liệu nằm trong trình duyệt này, không dùng cho lớp thật.
-const db=ls("clilDb",{T:{},C:[],L:[]}),me=tok,sv=()=>{try{localStorage.setItem("clilDb",JSON.stringify(db))}catch(e){}};
-if(a=="register"){if(!d.email||!d.pw||d.pw.length<8)return{err:"Cần email và mật khẩu từ 8 ký tự."};if(db.T[d.email])return{err:"Email đã đăng ký."};db.T[d.email]=await sha(d.pw);sv();return{token:d.email}}
-if(a=="login"){if(db.T[d.email]!==await sha(d.pw||""))return{err:"Sai email hoặc mật khẩu."};return{token:d.email}}
-if(a=="getClass"){const c=db.C.find(x=>x.code===String(d.code).toUpperCase());return c?{cls:c,lessons:db.L.filter(x=>x.code===c.code)}:{err:"Không tìm thấy lớp."}}
-if(!db.T[me])return{err:"Chưa đăng nhập."};
-if(a=="logout")return{};
-if(a=="myData")return{classes:db.C.filter(x=>x.owner===me),lessons:db.L.filter(x=>x.owner===me)};
-if(a=="saveClass"){db.C.push({code:Math.random().toString(36).slice(2,8).toUpperCase(),name:d.name,owner:me});sv();return{}}
-if(a=="saveLesson"){db.L.push({id:Date.now()+"",owner:me,...d.l});sv();return{}}
-if(a=="delLesson"){db.L=db.L.filter(x=>!(x.id===d.id&&x.owner===me));sv();return{}}
-if(a=="delClass"){db.C=db.C.filter(x=>!(x.code===d.code&&x.owner===me));db.L=db.L.filter(x=>!(x.code===d.code&&x.owner===me));sv();return{}}
-return{err:"Thao tác không hợp lệ."}}
-
-function showReading(title,text,vocab){
-const ps=text.split(/\n+/).filter(Boolean);
-$("rd").innerHTML=`<h3>${esc(title)}</h3>`+ps.map((p,i)=>`<p><button data-say="${i}" aria-label="Nghe cả đoạn">🔊</button> <span class="en" tabindex="0">${esc(p)}</span></p>`).join("")+(vocab?`<div class="scroll"><table><tr><th>Từ</th><th>Nghĩa</th><th>IPA</th></tr>`+vocab.split(/\n/).filter(Boolean).map(v=>{const x=v.split("|");return `<tr><td class="en" tabindex="0">${esc(x[0]||"")}</td><td>${esc(x[1]||"")}</td><td>${esc(x[2]||"")}</td></tr>`}).join("")+"</table></div>":"");
-$("rd").onclick=e=>{const b=e.target.closest("[data-say]");if(b)say(ps[b.dataset.say])}}
-function defRead(){const d=D[sub];showReading(d.en+" – sample reading",d.t.map(r=>r[4]).join("\n"),d.t.map(r=>r.slice(0,3).join("|")).join("\n"))}
-function pick(i){const l=cur[i];showReading(l.title,l.text,l.vocab)}
-async function joinClass(c){c=c.trim().toUpperCase();if(!/^[A-Z0-9]{4,10}$/.test(c)){$("cmsg").textContent="Mã lớp gồm 4–10 chữ và số.";return}
-const r=await api("getClass",{code:c});if(r.err){$("cmsg").textContent=r.err;return}
-$("cmsg").textContent="Lớp: "+r.cls.name;cur=r.lessons;$("lsel").hidden=!cur.length;
-if(cur.length){$("lsel").innerHTML=cur.map((l,i)=>`<option value="${i}">${esc(l.subject)} – ${esc(l.title)}</option>`).join("");pick(0)}else{$("cmsg").textContent+=" (chưa có bài học)";defRead()}}
-$("join").onclick=()=>joinClass($("code").value);$("lsel").onchange=e=>pick(+e.target.value);
-$("code").onkeydown=e=>{if(e.key==="Enter")joinClass($("code").value)};
-
-const link=c=>location.href.split("#")[0]+"#lop-"+c;
-async function refreshT(){const r=await api("myData");if(r.err){$("tmsg").textContent=r.err;return}
-const cnt=c=>r.lessons.filter(l=>l.code===c).length;
-$("tcls").innerHTML="<tr><th>Lớp</th><th>Mã lớp</th><th>Bài</th><th>Liên kết cho học sinh</th><th></th></tr>"+r.classes.map(c=>`<tr><td>${esc(c.name)}</td><td>${esc(c.code)}</td><td>${cnt(c.code)}</td><td><button data-copy="${esc(c.code)}">Chép liên kết</button></td><td><button data-dc="${esc(c.code)}" aria-label="Xóa lớp ${esc(c.name)}">Xóa lớp</button></td></tr>`).join("");
-$("lcls").innerHTML=r.classes.map(c=>`<option value="${esc(c.code)}">${esc(c.name)} (${esc(c.code)})</option>`).join("");
-$("tles").innerHTML="<tr><th>Bài học</th><th>Lớp</th><th></th></tr>"+r.lessons.map(l=>`<tr><td>${esc(l.title)}</td><td>${esc(l.code)}</td><td><button data-id="${esc(l.id)}">Xóa</button></td></tr>`).join("")}
-$("tcls").onclick=async e=>{const c=e.target.closest("[data-copy]"),x=e.target.closest("[data-dc]");
-if(c){const u=link(c.dataset.copy);try{await navigator.clipboard.writeText(u);$("tmsg").textContent="Đã chép: "+u}catch(_){$("tmsg").textContent="Liên kết: "+u}}
-if(x&&confirm("Xóa lớp "+x.dataset.dc+" và toàn bộ bài học của lớp này?")){const r=await api("delClass",{code:x.dataset.dc});$("tmsg").textContent=r.err||"Đã xóa lớp.";refreshT()}};
-async function auth(a){const r=await api(a,{email:$("em").value.trim().toLowerCase(),pw:$("pw").value,key:$("rk").value});if(r.err){$("tmsg").textContent=r.err;return}tok=r.token;$("pw").value="";$("rk").value="";$("tlog").hidden=true;$("tpan").hidden=false;$("tmsg").textContent=API_URL?"":"Chế độ thử nghiệm: dữ liệu chỉ lưu trong trình duyệt này, chưa dùng cho lớp thật.";refreshT()}
-$("bin").onclick=()=>auth("login");$("breg").onclick=()=>auth("register");
-$("bout").onclick=async()=>{await api("logout");tok="";$("tpan").hidden=true;$("tlog").hidden=false;$("tmsg").textContent="Đã đăng xuất."};
-$("lsub").innerHTML=Object.keys(D).map(k=>`<option>${esc(k)}</option>`).join("");
-$("bcls").onclick=async()=>{const n=$("cn").value.trim();if(!n)return;const r=await api("saveClass",{name:n});if(r.err){$("tmsg").textContent=r.err;return}$("cn").value="";refreshT()};
-$("bles").onclick=async()=>{const l={code:$("lcls").value,subject:$("lsub").value,title:$("lti").value.trim(),text:$("ltx").value.trim(),vocab:$("lvo").value.trim()};if(!l.code||!l.title||!l.text){$("tmsg").textContent="Cần chọn lớp, nhập tiêu đề và nội dung.";return}const r=await api("saveLesson",{l});$("tmsg").textContent=r.err||"Đã lưu bài học.";if(!r.err){$("lti").value="";$("ltx").value="";$("lvo").value=""}refreshT()};
-$("tles").onclick=async e=>{const b=e.target.closest("[data-id]");if(b){await api("delLesson",{id:b.dataset.id});refreshT()}};
-
-document.addEventListener("click",e=>{const el=e.target.closest(".en");if(!el||e.target.closest("button")||getSelection().toString())return;
-let r=document.caretRangeFromPoint?document.caretRangeFromPoint(e.clientX,e.clientY):null;
-if(!r&&document.caretPositionFromPoint){const p=document.caretPositionFromPoint(e.clientX,e.clientY);if(p){r=document.createRange();r.setStart(p.offsetNode,p.offset)}}
-if(!r||r.startContainer.nodeType!==3)return;const t=r.startContainer.textContent,W=/[A-Za-z0-9'’\-]/;let a=r.startOffset,b=a;
-while(a>0&&W.test(t[a-1]))a--;while(b<t.length&&W.test(t[b]))b++;const w=t.slice(a,b);if(w)say(w)});
-// Bàn phím: Enter hoặc Space trên chữ có gạch chấm sẽ đọc cả cụm.
-document.addEventListener("keydown",e=>{const el=e.target.closest&&e.target.closest(".en");if(el&&(e.key==="Enter"||e.key===" ")){e.preventDefault();say(el.textContent)}});
-document.addEventListener("selectionchange",()=>{const s=getSelection(),t=s.toString().trim(),n=s.anchorNode&&s.anchorNode.parentElement;const ok=t&&n&&n.closest(".en");$("selbtn").hidden=!ok;if(ok)selTxt=t});
-$("selbtn").onmousedown=e=>e.preventDefault();$("selbtn").onclick=()=>say(selTxt);
-if("speechSynthesis" in window)speechSynthesis.getVoices();
-/* ===== Xưởng giáo án: đọc .docx, đề xuất nội dung, dựng slide (không cần máy chủ) ===== */
-const SUPS="⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻⁻",SUBS="₀₁₂₃₄₅₆₇₈₉₊₋₋",mp=(s,t)=>s.replace(/[0-9+\-−]/g,c=>t["0123456789+-−".indexOf(c)]||c);
-async function unzip(buf,name){const v=new DataView(buf),u=new Uint8Array(buf);let e=u.length-22;while(e>=0&&v.getUint32(e,true)!==0x06054b50)e--;if(e<0)throw new Error("zip");
-let n=v.getUint16(e+10,true),p=v.getUint32(e+16,true);
-for(let i=0;i<n;i++){const m=v.getUint16(p+10,true),cs=v.getUint32(p+20,true),nl=v.getUint16(p+28,true),xl=v.getUint16(p+30,true),cl=v.getUint16(p+32,true),off=v.getUint32(p+42,true),nm=new TextDecoder().decode(u.subarray(p+46,p+46+nl));
-if(nm===name){const lo=off+30+v.getUint16(off+26,true)+v.getUint16(off+28,true),d=u.subarray(lo,lo+cs);if(m===0)return new TextDecoder().decode(d);
-return new Response(new Blob([d]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).text()}p+=46+nl+xl+cl}throw new Error("Không thấy word/document.xml")}
-function docBlocks(xml){const W="http://schemas.openxmlformats.org/wordprocessingml/2006/main",d=new DOMParser().parseFromString(xml,"application/xml"),g=(e,t)=>e.getElementsByTagNameNS(W,t);
-const para=p=>{let s="",b=0,n=0;for(const r of g(p,"r")){const rp=g(r,"rPr")[0],va=rp&&g(rp,"vertAlign")[0],vv=va&&va.getAttributeNS(W,"val"),bo=rp&&g(rp,"b")[0];let t="";
-for(const c of r.childNodes){if(c.localName==="t")t+=c.textContent;else if(c.localName==="tab")t+=" ";else if(c.localName==="br")t+="\n"}
-if(t.trim()){n++;if(bo&&bo.getAttributeNS(W,"val")!=="0")b++}s+=vv==="subscript"?mp(t,SUBS):vv==="superscript"?mp(t,SUPS):t}
-const st=g(p,"pStyle")[0],sid=st?st.getAttributeNS(W,"val"):"";
-return{t:"p",s:s.replace(/[ \t]+/g," ").replace(/ ?\n ?/g,"\n").trim(),bold:n>0&&b===n,h:+((sid.match(/^Heading(\d)/i)||[])[1]||0),li:g(p,"numPr").length>0}};
-const out=[],body=g(d,"body")[0];if(!body)return out;
-for(const c of body.children){if(c.localName==="p"){const q=para(c);if(q.s)out.push(q)}
-else if(c.localName==="tbl"){const rows=[];for(const tr of c.children){if(tr.localName!=="tr")continue;const row=[];
-for(const tc of tr.children){if(tc.localName!=="tc")continue;const gs=g(tc,"gridSpan")[0],sp=gs?+gs.getAttributeNS(W,"val"):1;
-const tx=[...tc.children].filter(x=>x.localName==="p").map(x=>{const q=para(x);return q.s&&(q.li?"• "+q.s:q.s)}).filter(Boolean).join("\n");row.push(tx);for(let i=1;i<sp;i++)row.push("")}
-if(row.some(x=>x))rows.push(row)}if(rows.length)out.push({t:"tbl",rows})}}return out}
-const K=[["ans",/^\W*(answers?\b|đáp án|suggested answer)/i],["voc",/vocab|từ vựng|glossary|thuật ngữ/i],["frm",/sentence frame|khung câu|sentence starter/i],["obj",/objective|mục tiêu|yêu cầu cần đạt/i],["fw",/lesson framework|framework|tiến trình|procedure/i],["ws",/work ?sheet|phiếu|exercise|bài tập|exit ticket|homework/i],["kp",/key points|nội dung chính/i]];
-const RN=/^(I{1,3}|IV|V|VI{0,3})\.\s|^(task|exercise|bài|part)\s*\d/i,ln=bs=>bs.filter(b=>b.t==="p").flatMap(b=>b.s.split("\n")).map(x=>x.replace(/^[•\-–]\s*/,"").trim()).filter(x=>x.length>12);
-function vocab(bs){const r=[],seen=new Set();for(const b of bs){let rows=[];
-if(b.t==="tbl"){const h=b.rows[0].map(x=>x.toLowerCase());let e=h.findIndex(x=>/english|term|word|từ|thuật ngữ/.test(x)),v=h.findIndex(x=>/vietnam|nghĩa|việt/.test(x)),f=h.findIndex(x=>/definition|example|sentence|định nghĩa|ví dụ|context/.test(x));if(e<0)e=0;if(v<0)v=1;if(f<0)f=2;
-rows=b.rows.slice(1).map(x=>({en:x[e],vi:x[v]||"",df:x[f]||""}))}
-else if(b.s&&b.s.includes("|")){const x=b.s.split("|").map(y=>y.trim());rows=[{en:x[0],vi:x[1]||"",df:""}]}
-for(const x of rows){const k=(x.en||"").toLowerCase();if(k&&k.length<80&&!seen.has(k)){seen.add(k);r.push(x)}}}return r}
-function frames(bs){const G=[];let c=null;for(const b of bs){if(b.t!=="p")continue;if(b.bold||b.lab){G.push(c={g:b.s.replace(/^\d+\.\s*/,""),it:[]})}else{c=c||(G.push(c={g:"Sentence frames",it:[]}),c);b.s.split("\n").forEach(x=>{x=x.replace(/^[•\-–]\s*/,"").trim();if(x.length>8)c.it.push(x)})}}return G.filter(x=>x.it.length)}
-function stages(bs){const o=[];let per="";for(const b of bs){if(b.lab){per=b.s;continue}if(b.t!=="tbl")continue;const R=b.rows;let h=R[0].map(x=>x.toLowerCase()),b0=1;
-if(R[1]&&!R[1][0]&&/teacher|student/i.test(R[1].join(" "))){h=h.map((x,i)=>(R[1][i]||x).toLowerCase());b0=2}
-const ix=re=>h.findIndex((x,i)=>i>0&&re.test(x)),T=ix(/teacher|teaching/),S=ix(/student.{0,3}activit/),G=ix(/target|content/),P=ix(/perform|product/);
-for(const r of R.slice(b0)){if(!r[0]||!r.slice(1).some(Boolean))continue;const mm=(r[0]+" "+(r[1]||"")).match(/(\d+)\s*(?:min|phút|′|')/i);
-o.push({n:r[0].replace(/\(?\s*\d+\s*(?:min\w*|phút|′|')\s*\)?/i,"").replace(/[\s:–-]+$/,"").trim(),m:mm?+mm[1]:0,t:T>=0?r[T]:r[1]||"",s:S>=0?r[S]:"",g:G>=0?r[G]:"",p:P>=0?r[P]:"",per})}}return o}
-function tasks(bs){const T=[];let c=null;const mk=h=>T.push(c={h,it:[],tb:[]});
-for(const b of bs){if(b.t==="tbl"){if(!c)mk("");c.tb.push(b.rows);continue}
-if(b.lab||RN.test(b.s)){if(!c||c.it.length||c.tb.length)mk(b.s);else c.h=/^\W*[A-Z]?\.?\s*(work ?sheets?|exercises?|homework)\W*$/i.test(c.h)?b.s:c.h+" "+b.s}else{if(!c)mk("");c.it.push(...b.s.split("\n"))}}
-return T.filter(x=>x.it.length||x.tb.length)}
-function parseUnits(bl){const M=new Map();let u=null,sec=null;
-for(const b of bl){const lab=b.t==="p"&&(b.h||(b.bold&&b.s.length<90));
-if(lab&&/^\W*(chapter|chương)\b/i.test(b.s)){u=null;sec=null;continue}
-if(lab&&/^\W*(lesson|bài|topic|unit|chủ đề|tiết)\s*\d+/i.test(b.s)){const m=b.s.toLowerCase().replace(/[^a-z0-9à-ỹ ]/g,"").match(/^(\S+)\s*(\d+)/),k=m?m[1]+m[2]:b.s;
-if(!M.has(k))M.set(k,{title:b.s,s:{voc:[],frm:[],obj:[],fw:[],ws:[],ans:[],kp:[]}});u=M.get(k);sec=null;continue}
-if(b.t==="p"&&b.h&&b.h<=2){u=null;sec=null;continue}if(!u)continue;
-if(lab){const c=K.find(x=>x[1].test(b.s));if(c)sec=c[0];else if(b.h)sec=null;if(sec)u.s[sec].push({t:"p",lab:1,bold:1,s:b.s});continue}
-const d=b.t==="p"&&b.s.match(/^(?:duration|thời lượng)\s*:\s*(.+)/i);if(d)u.dur=d[1];if(sec)u.s[sec].push(b)}
-return[...M.values()].map(u=>({title:u.title,dur:u.dur||"",V:vocab(u.s.voc),F:frames(u.s.frm),O:ln(u.s.obj),S:stages(u.s.fw),T:tasks(u.s.ws),KP:ln(u.s.kp),A:ln(u.s.ans)})).filter(u=>u.V.length||u.F.length||u.S.length||u.T.length)}
-const wc=s=>String(s).split(/\s+/).filter(Boolean).length;
-function propose(u,lv,en,dur){const txt=[...u.F.flatMap(g=>g.it),...u.S.map(s=>s.t+s.s+s.g),...u.T.flatMap(t=>t.it)].join(" ").toLowerCase();
-const base={15:4,45:8,90:14}[dur]||8,k=Math.min(u.V.length,Math.max(3,Math.round(base*({A2:.8,B1:1,B2:1.25}[en]||1))));
-const sc=u.V.map((v,i)=>({i,s:(txt.split(v.en.toLowerCase().replace(/\s*\(.*\)/,"")).length-1)*2+(en==="A2"?(wc(v.en)<=2)+(wc(v.df)<=16):0)})).sort((a,b)=>b.s-a.s||a.i-b.i).slice(0,k).map(x=>x.i).sort((a,b)=>a-b);
-const vs=sc.map(i=>u.V[i].en.toLowerCase().replace(/\s*\(.*\)/,"")),gk={A2:2,B1:3,B2:4}[en]||3,ik={A2:3,B1:4,B2:6}[en]||4,mx=en==="A2"?14:99;
-const F=u.F.slice(0,gk).map((g,gi)=>({gi,it:g.it.map((x,i)=>({i,s:vs.filter(w=>x.toLowerCase().includes(w)).length-(wc(x)>mx?5:0)})).sort((a,b)=>b.s-a.s||a.i-b.i).slice(0,ik).map(x=>x.i).sort((a,b)=>a-b)}));
-let S=u.S.map((s,i)=>i).filter(i=>u.S[i].m>0),tot=S.reduce((a,i)=>a+u.S[i].m,0);
-if(tot>dur*1.15&&S.length>2){const f=S[0],l=S[S.length-1];let c=u.S[f].m+u.S[l].m;const mid=[];for(const i of S.slice(1,-1))if(c+u.S[i].m<=dur){mid.push(i);c+=u.S[i].m}S=[f,...mid,l]}
-return{V:sc,F,S,T:u.T.map((t,i)=>i).slice(0,{15:1,45:2,90:4}[dur]||2)}}
-function scaleMin(ms,dur){const t=ms.reduce((a,b)=>a+b,0)||1,r=ms.map(m=>Math.max(1,Math.round(m*dur/t)));r[r.length-1]+=dur-r.reduce((a,b)=>a+b,0);return r}
-const shufA=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-function buildSlides(u,P,lv,en,dur){const sl=[],vi=en!=="B2",ch=(a,n)=>{const o=[];for(let i=0;i<a.length;i+=n)o.push(a.slice(i,i+n));return o},bl=x=>x.split(/\n|•/).map(y=>y.trim()).filter(y=>y.length>3);
-const V=P.V.map(i=>u.V[i]),F=P.F.map(f=>({g:u.F[f.gi].g,it:f.it.map(i=>u.F[f.gi].it[i])})).filter(f=>f.it.length),S=P.S.map(i=>u.S[i]),T=P.T.map(i=>u.T[i]);
-const ti=u.title.replace(/^\W*(lesson|bài|topic|unit)\s*\d+[\s.:–-]*/i,"")||u.title,mins=scaleMin(S.map(s=>s.m),dur);
-sl.push({k:"title",t:ti,sub:`CLIL level ${lv} · English ${en} · ${dur} min`});
-sl.push({k:"list",t:"Learning objectives",sub:"By the end of this lesson, you will be able to:",items:u.O.length?u.O.slice(0,4):[`use key terms of “${ti}” correctly`,"explain the main ideas in simple English","work with a partner using sentence frames"],note:"Mục tiêu lấy từ giáo án; thầy/cô chỉnh lại cho khớp lớp."});
-if(lv>=2&&S.length)sl.push({k:"list",t:"Lesson plan",items:S.map((s,i)=>`${s.n} (${mins[i]}′)`)});
-ch(V,6).forEach((c,n)=>sl.push({k:"table",t:"Key vocabulary"+(n?" (cont.)":""),hd:vi?["Term","Tiếng Việt","Meaning"]:["Term","Meaning"],rows:c.map(v=>vi?[v.en,v.vi,v.df]:[v.en,v.df]),say:1,note:vi?"":"Mức B2: không hiện nghĩa tiếng Việt trên slide; xem nghĩa ở bảng chọn."}));
-const qz=V.filter(v=>v.df).slice(0,5);if(qz.length>=3){const L=shufA(qz);sl.push({k:"list",t:"Quick check: match",sub:"Terms: "+L.map((v,i)=>"ABCDE"[i]+". "+v.en).join("   "),items:qz.map((v,i)=>`${i+1}. ${v.df}`),note:"Đáp án: "+qz.map((v,i)=>`${i+1}-${"ABCDE"[L.indexOf(v)]}`).join(", ")})}
-(lv===1?F.slice(0,1):F).forEach(f=>sl.push({k:"list",t:f.g,sub:"Sentence frames",items:f.it,say:1}));
-if(lv>=2)(lv===2?S.slice(0,1):S).forEach((s,i)=>{const it=bl(s.s||s.t).slice(0,5),fr=(s.g.match(/sentence frames?\s*:\s*([\s\S]*)/i)||[])[1];
-sl.push({k:"list",t:`${s.n} · ${mins[lv===2?0:i]}′`,sub:fr?bl(fr).slice(0,3).join("   "):"",items:it.length?it:bl(s.t).slice(0,5),note:"Giáo viên: "+bl(s.t).join(" ")+(s.p?"\nSản phẩm HS: "+bl(s.p).join(" "):""),say:1})});
-if(lv>=3){ch(u.KP.slice(0,8),4).forEach((c,n)=>sl.push({k:"list",t:"Key ideas"+(n?" (cont.)":""),items:c,say:1}));
-T.forEach(t=>{const h=t.h||"Worksheet";if(t.it.length)ch(t.it,5).slice(0,2).forEach((c,n)=>sl.push({k:"list",t:h.slice(0,70)+(n?" (cont.)":""),items:c,say:1,note:"Đáp án nằm trong giáo án gốc (mục ANSWER)."}));
-t.tb.slice(0,1).forEach(r=>sl.push({k:"table",t:h.slice(0,70),hd:r[0],rows:r.slice(1,8)}))})}
-if(lv===4)sl.push({k:"list",t:"Classroom English",items:["Please open your worksheet.","Discuss with your partner.","Can you say that again?","What does … mean?","I agree / I disagree because …"],say:1});
-sl.push({k:"list",t:"Exit ticket",sub:"Complete one sentence:",items:["Today I learned that …","The most important term is … because …","I can now …"].concat(V.slice(0,3).map(v=>`Use “${v.en}” in a sentence.`))});return sl}
-
-async function pptxSlides(buf){const rd=n=>unzip(buf,n).catch(()=>""),A="http://schemas.openxmlformats.org/drawingml/2006/main",P="http://schemas.openxmlformats.org/presentationml/2006/main",px=s=>new DOMParser().parseFromString(s,"application/xml"),
-fix=t=>"ppt/"+t.replace(/^\/?(ppt\/)?/,""),tg=x=>{const o={};[...x.matchAll(/<Relationship\b[^>]*>/g)].forEach(m=>{const i=m[0].match(/\bId="([^"]+)"/),t=m[0].match(/\bTarget="([^"]+)"/);if(i&&t)o[i[1]]=t[1]});return o};
-const T=tg(await rd("ppt/_rels/presentation.xml.rels")),ids=[...(await rd("ppt/presentation.xml")).matchAll(/<p:sldId\b[^>]*\br:id="([^"]+)"/g)].map(m=>T[m[1]]).filter(Boolean);
-const txt=sp=>[...sp.getElementsByTagNameNS(A,"p")].map(p=>{let s="";for(const r of p.childNodes){if(r.localName==="br")s+=" ";if(r.localName!=="r")continue;const pr=r.getElementsByTagNameNS(A,"rPr")[0],bs=pr?+pr.getAttribute("baseline")||0:0,t=(r.getElementsByTagNameNS(A,"t")[0]||{}).textContent||"";s+=bs<0?mp(t,SUBS):bs>0?mp(t,SUPS):t}return s.replace(/\s+/g," ").trim()}).filter(Boolean);
-const out=[];for(const t of ids){const f=fix(t),d=px(await rd(f)),nm=f.split("/").pop(),rel=await rd("ppt/slides/_rels/"+nm+".rels"),nt=Object.values(tg(rel)).find(x=>/notesSlide/.test(x));
-const sh=[...d.getElementsByTagNameNS(P,"sp")].map(sp=>{const ph=sp.getElementsByTagNameNS(P,"ph")[0],o=sp.getElementsByTagNameNS(A,"off")[0],ty=ph?ph.getAttribute("type")||"":"";return{ti:/title/i.test(ty),y:o?Math.round(+o.getAttribute("y")/400000):99,x:o?+o.getAttribute("x"):0,p:txt(sp)}}).filter(x=>x.p.length).sort((a,b)=>b.ti-a.ti||a.y-b.y||a.x-b.x);
-const tb=[...d.getElementsByTagNameNS(A,"tr")].map(r=>[...r.getElementsByTagNameNS(A,"tc")].map(c=>txt(c).join(" ")).join(" | "));
-let note="";if(nt){const nd=px(await rd(fix(nt.replace(/^\.\.\//,"")))),b=[...nd.getElementsByTagNameNS(P,"sp")].find(s=>(s.getElementsByTagNameNS(P,"ph")[0]||{getAttribute:()=>""}).getAttribute("type")==="body");note=b?txt(b).join("\n"):""}
-const all=sh.flatMap(x=>x.p);out.push({k:"list",t:(sh[0]&&sh[0].ti?sh[0].p.join(" "):all[0])||"Slide "+(out.length+1),items:[...(sh[0]&&sh[0].ti?sh.slice(1).flatMap(x=>x.p):all.slice(1)),...tb],say:1,note,pics:d.getElementsByTagNameNS(P,"pic").length+d.getElementsByTagNameNS(P,"graphicFrame").length-d.getElementsByTagNameNS(A,"tbl").length})}return out}
-
-/* ---- giao diện Xưởng giáo án ---- */
-let UN=[],CU=null,CP=null,SLD=[],si=0;
-const chk=(g,i,on,tx)=>`<label style="display:block;margin:3px 0"><input type="checkbox" style="width:auto" data-g="${g}" data-i="${i}" ${on?"checked":""}> ${tx}</label>`;
-const picked=g=>[...document.querySelectorAll(`#pick [data-g="${g}"]:checked`)].map(x=>+x.dataset.i);
-$("docx").onchange=async e=>{const f=e.target.files[0];if(!f)return;$("smsg").textContent="Đang đọc giáo án…";
-try{UN=parseUnits(docBlocks(await unzip(await f.arrayBuffer(),"word/document.xml")))}catch(x){UN=[];$("smsg").textContent="Không đọc được file. Hãy dùng .docx (không phải .doc) và trình duyệt Chrome, Edge hoặc Safari bản mới."+(x.message?" ("+x.message+")":"");return}
-$("unit").innerHTML=UN.map((u,i)=>`<option value="${i}">${esc(u.title)} · ${u.V.length} từ, ${u.F.length} nhóm khung câu, ${u.S.length} hoạt động, ${u.T.length} bài tập</option>`).join("");
-$("smsg").textContent=UN.length?`Tìm thấy ${UN.length} bài/chủ đề. Chọn bài rồi bấm “Đề xuất nội dung”.`:"Không tìm thấy bảng từ vựng, khung câu hay tiến trình bằng tiếng Anh. File có thể viết bằng tiếng Việt: hệ thống chỉ chọn lọc nội dung tiếng Anh có sẵn, chưa tự dịch.";$("unit").hidden=!UN.length;$("bsel").hidden=!UN.length};
-$("bsel").onclick=()=>{CU=UN[+$("unit").value];if(!CU)return;const lv=+$("lvl").value,en=$("eng").value,dur=+$("dur").value;CP=propose(CU,lv,en,dur);const mins=scaleMin(CP.S.map(i=>CU.S[i].m),dur);
-$("pick").hidden=false;$("pbtn").hidden=false;
-$("pick").innerHTML=`<p><b>Hệ thống đề xuất theo mức CLIL ${lv}, ${en}, ${dur} phút.</b> Bỏ chọn hoặc thêm mục rồi bấm một nút bên dưới.</p>`+
-`<h3>Từ vựng (${CP.V.length}/${CU.V.length})</h3>`+CU.V.map((v,i)=>chk("v",i,CP.V.includes(i),`<b>${esc(v.en)}</b> – ${esc(v.vi)}`)).join("")+
-`<h3>Khung câu</h3>`+CU.F.map((g,gi)=>`<p><b>${esc(g.g)}</b></p>`+g.it.map((x,i)=>chk("f"+gi,i,(CP.F.find(f=>f.gi===gi)||{it:[]}).it.includes(i),esc(x))).join("")).join("")+
-`<h3>Hoạt động (${CU.S.reduce((a,s)=>a+s.m,0)}′ trong giáo án gốc)</h3>`+CU.S.map((s,i)=>chk("s",i,CP.S.includes(i),`${esc(s.n)} (${s.m||"chuẩn bị"}′)`)).join("")+
-`<h3>Bài tập</h3>`+CU.T.map((t,i)=>chk("t",i,CP.T.includes(i),esc((t.h||"Bài tập "+(i+1)).slice(0,90)))).join("")+
-(CU.V.length?"":`<p class="mute">Không có bảng từ vựng trong phần này.</p>`)};
-function mkSlides(){const lv=+$("lvl").value,en=$("eng").value,dur=+$("dur").value,P={V:picked("v"),F:CU.F.map((g,gi)=>({gi,it:picked("f"+gi)})),S:picked("s"),T:picked("t")};SLD=buildSlides(CU,P,lv,en,dur);return SLD}
-const SS=document.createElement("style");SS.textContent="#pres{position:fixed;inset:0;z-index:20;background:#0b3b38;color:#fff;display:flex;flex-direction:column;padding:16px 4vw}#pres h2{font-size:clamp(1.5rem,4.2vw,3rem);margin:.2em 0}#pres .sb{flex:1;overflow:auto}#pres li{font-size:clamp(1.1rem,2.6vw,1.9rem);margin:.4em 0}#pres table{font-size:clamp(.95rem,2vw,1.5rem)}#pres td,#pres th{border-color:#2f6b66}#pres button{background:#14524d;color:#fff;border-color:#2f6b66}#pres .nt{background:#06201e;border-radius:8px;padding:8px 12px;font-size:.95rem;white-space:pre-wrap}";document.head.append(SS);
-function drawSlide(){const s=SLD[si],P=$("pres"),en=x=>`<span class="en" tabindex="0">${esc(x)}</span>`;let h="";
-if(s.k==="title")h=`<h2 style="font-size:clamp(2rem,6vw,4.4rem)">${esc(s.t)}</h2><p style="font-size:1.3rem">${esc(s.sub)}</p>`;
-else{h=`<h2>${esc(s.t)}</h2>`+(s.sub?`<p>${s.say?en(s.sub):esc(s.sub)}</p>`:"");
-if(s.k==="list")h+=`<ul>${s.items.map(x=>`<li>${en(x)}</li>`).join("")}</ul>`;
-else h+=`<div class="scroll"><table><tr>${s.hd.map(x=>`<th>${esc(x)}</th>`).join("")}</tr>${s.rows.map(r=>`<tr>${r.map((x,j)=>`<td>${j===0||j===r.length-1?en(x):esc(x)}</td>`).join("")}</tr>`).join("")}</table></div>`}
-if(s.pics)h+=`<p style="opacity:.7;font-size:.9rem">Slide gốc có ${s.pics} hình/đối tượng nhúng (cấu trúc, sơ đồ) không hiển thị ở bản chữ này; xem trong file PowerPoint gốc.</p>`;P.innerHTML=`<div class="sb">${h}</div><div class="nt" ${$("pres").dataset.n?"":"hidden"}>${esc(s.note||"(không có ghi chú)")}</div><p style="display:flex;gap:8px;align-items:center;margin:8px 0"><button id="pp">◀</button><span>${si+1}/${SLD.length}</span><button id="pn">▶</button><button id="pa">🔊 Đọc cả slide</button><button id="pt">Ghi chú</button><button id="pf">Toàn màn hình</button><button id="px">Thoát</button><span style="opacity:.7">Chạm chữ tiếng Anh để nghe</span></p>`;
-$("pa").onclick=()=>say([s.t,s.sub,...(s.items||[]),...(s.rows||[]).map(r=>r.join(". "))].filter(Boolean).join(". "));$("pp").onclick=()=>go(-1);$("pn").onclick=()=>go(1);$("px").onclick=closeP;$("pt").onclick=()=>{P.dataset.n=P.dataset.n?"":"1";drawSlide()};$("pf").onclick=()=>P.requestFullscreen&&P.requestFullscreen()}
-const go=d=>{si=Math.max(0,Math.min(SLD.length-1,si+d));drawSlide()};
-function closeP(){speechSynthesis&&speechSynthesis.cancel();$("pres").hidden=true;if(document.fullscreenElement)document.exitFullscreen()}
-document.addEventListener("keydown",e=>{if($("pres").hidden)return;if(e.key==="ArrowRight"||e.key==="PageDown")go(1);if(e.key==="ArrowLeft"||e.key==="PageUp")go(-1);if(e.key==="Escape")closeP()});
-$("bshow").onclick=()=>{if(!CU)return;mkSlides();si=0;$("pres").hidden=false;drawSlide()};
-const loadJs=u=>new Promise((r,j)=>{const s=document.createElement("script");s.src=u;s.onload=r;s.onerror=j;document.head.append(s)});
-$("bppt").onclick=async()=>{if(!CU)return;mkSlides();$("smsg").textContent="Đang tạo PowerPoint…";
-try{if(!window.PptxGenJS)await loadJs("https://cdnjs.cloudflare.com/ajax/libs/pptxgenjs/3.12.0/pptxgen.bundle.js");
-const p=new PptxGenJS();p.layout="LAYOUT_WIDE";const T="0F766E",A="F2A900";
-SLD.forEach(s=>{const sd=p.addSlide();if(s.k==="title"){sd.background={color:T};sd.addText(s.t,{x:.7,y:2.3,w:11.9,h:1.6,fontSize:40,bold:true,color:"FFFFFF",fontFace:"Calibri"});sd.addText(s.sub,{x:.7,y:4,w:11.9,h:.6,fontSize:20,color:A,fontFace:"Calibri"})}
-else{sd.addShape(p.ShapeType.rect,{x:0,y:0,w:13.33,h:.15,fill:{color:T}});sd.addText(s.t,{x:.6,y:.35,w:12.1,h:.9,fontSize:30,bold:true,color:T,fontFace:"Calibri"});let y=1.3;if(s.sub){sd.addText(s.sub,{x:.6,y:1.2,w:12.1,h:.6,fontSize:16,italic:true,color:"52636F",fontFace:"Calibri"});y=1.9}
-if(s.k==="list")sd.addText(s.items.map(x=>({text:x,options:{bullet:true,breakLine:true}})),{x:.7,y,w:11.9,h:5.2-(y-1.3),fontSize:s.items.length>5?20:24,color:"12202B",fontFace:"Calibri",valign:"top",paraSpaceAfter:8});
-else sd.addTable([s.hd.map(x=>({text:x,options:{bold:true,color:"FFFFFF",fill:{color:T}}})),...s.rows.map(r=>r.map(x=>({text:String(x)})))],{x:.6,y,w:12.1,fontSize:14,fontFace:"Calibri",border:{type:"solid",color:"CFDBE2",pt:.5},valign:"top"})}
-if(s.note)sd.addNotes(s.note)});
-await p.writeFile({fileName:(CU.title.replace(/[^\w]+/g,"_").slice(0,40)||"lesson")+".pptx"});$("smsg").textContent="Đã tạo file PowerPoint."}
-catch(x){$("smsg").textContent="Không tạo được PowerPoint (cần mạng để tải thư viện). Dùng nút Trình chiếu, hoặc in ra PDF từ trình duyệt."}};
-$("bsave").onclick=async()=>{if(!CU)return;if(!tok){$("smsg").textContent="Hãy đăng nhập ở Khu vực giáo viên và chọn lớp trước khi lưu.";return}
-const V=picked("v").map(i=>CU.V[i]),F=CU.F.flatMap((g,gi)=>picked("f"+gi).map(i=>g.it[i]));
-const l={code:$("lcls").value,subject:$("lsub").value,title:CU.title.replace(/^\W*(lesson|bài|topic|unit)\s*\d+[\s.:–-]*/i,"")||CU.title,text:[...CU.O.slice(0,4),...F].join("\n"),vocab:V.map(v=>[v.en,v.vi,""].join("|")).join("\n")};
-if(!l.code||!l.text){$("smsg").textContent="Cần chọn lớp và có nội dung (mục tiêu hoặc khung câu).";return}
-const r=await api("saveLesson",{l});$("smsg").textContent=r.err||"Đã lưu vào lớp (mục tiêu, khung câu và từ vựng).";if(!r.err)refreshT()};
-
-$("pptx").onchange=async e=>{const f=e.target.files[0];if(!f)return;$("smsg").textContent="Đang đọc PowerPoint…";
-try{SLD=await pptxSlides(await f.arrayBuffer());if(!SLD.length)throw new Error("không có slide");si=0;$("smsg").textContent=`Đọc được ${SLD.length} slide. Chạm vào chữ tiếng Anh hoặc bấm “Đọc cả slide” để nghe.`;$("pres").hidden=false;drawSlide()}
-catch(x){$("smsg").textContent="Không đọc được file .pptx ("+(x.message||x)+"). Hãy dùng .pptx, không phải .ppt."}};
-
-render();
-const hm=location.hash.match(/^#lop-([A-Za-z0-9]+)$/);if(hm){$("code").value=hm[1];joinClass(hm[1])}
-</script>
+<script src="assets/config.js"></script>
+<script src="assets/common.js"></script>
+<script src="assets/student.js"></script>
 </body>
 </html>

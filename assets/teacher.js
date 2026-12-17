@@ -387,7 +387,7 @@ $("bsel").onclick = () => {
         <b>1. Từ vựng mới (Key Vocabulary – ${currentUnit.V.length} từ)</b>
         <div style="max-height:220px;overflow:auto;margin-top:6px">
           ${currentUnit.V.map((v, i) => `<label style="display:block;margin:4px 0;font-size:.9rem">
-            <input type="checkbox" style="width:auto" data-g="v" data-i="${i}"> <b>${esc(v.en)}</b> – ${esc(v.vi)}
+            <input type="checkbox" style="width:auto" data-g="v" data-i="${i}"> <b>${esc(v.en)}</b> – <input type="text" data-vi="${i}" value="${esc(v.vi)}" placeholder="nghĩa tiếng Việt" style="width:45%;padding:2px 6px">
           </label>`).join("") || "<p class='mute'>Không có bảng từ vựng riêng.</p>"}
         </div>
       </div>
@@ -412,6 +412,7 @@ $("bsel").onclick = () => {
     </div>
   `;
 
+  $("pick").oninput = e => { const x = e.target.dataset && e.target.dataset.vi; if (x !== undefined) currentUnit.V[+x].vi = e.target.value; };
   $("pick").onchange = updateRatioMeter;
   autoBalance25to30();
 };
@@ -1437,6 +1438,36 @@ async function readPptxSlides(buf) {
   }
   return slides;
 }
+
+/* Bài giảng lý thuyết không có slide "Vocabulary": gợi ý thuật ngữ từ chính nội dung các slide */
+function autoTerms(slides) {
+  const STOP = /^(by|to|of|in|on|at|with|from|a mental|introduction|summary|review|outline|overview|objectives?|chapter|contents?|questions?|exercises?|examples?|recall|remember|now|note|answer|problems?|practice|conclusion|thank|references?)\b|\b(exercise|solution|zero|rules?)\b/i;
+  const COMMON = /^(general|several|special|natural|typical|normal|usual|actual|central|total|final|local|equal|animal|original|additional|critical|physical|material|different|identical|between|because|structure|molecule)s?$/;
+  const found = new Map(), all = [];
+  const norm = t => (/^[A-Z][a-z]+(\s[a-z]+)*$/.test(t) ? t.toLowerCase() : t);
+  const cut = l => { const w = l.split(/\s+/); return w.length > 30 ? w.slice(0, 30).join(" ") + "…" : l; };
+  const add = (t, line, sc) => {
+    t = norm(t.replace(/^(?:the|an?|one|two|three|four)\s+/i, "").replace(/[\s,.;:]+$/, "").trim()); const k = t.toLowerCase().replace(/s$/, ""), w = t.split(/\s+/).length;
+    if (t.length < 4 || w > 4 || STOP.test(t) || /\d/.test(t)) return;
+    const o = found.get(k); if (o) { o.sc += sc; if ((!o.df || o.df.length < 25) && (line || "").length >= 25) o.df = cut(line); return; }
+    found.set(k, { en: t, vi: "", df: cut(line || ""), sc });
+  };
+  const re1 = /\b(?:called|labell?ed|known as|termed|named|defined as)\s+(?:an?\s+|the\s+)?([A-Za-z][A-Za-z\- ]{2,40}?)(?=\s*[,.;:)“”"]|\s+(?:and|or|if|when|which|because|that)\b|\s*$)/gi;
+  const re2 = /[“"]([A-Za-z][A-Za-z\- ]{3,28})[”"]/g;
+  const re3 = /:\s*([A-Za-z][A-Za-z\- ]{3,30}?)\s+or\s+([a-z][A-Za-z\-]{4,20})\s*$/;
+  slides.forEach(s => {
+    const lines = [...s.lines, ...s.tables.flat(2)];
+    if (s.title && s.title.split(/\s+/).length <= 3) add(s.title, lines.find(l => l.length > 25) || "", 3);
+    lines.forEach(l => { all.push(l); let m; re1.lastIndex = 0; re2.lastIndex = 0;
+      while ((m = re1.exec(l))) add(m[1], l, 4);
+      while ((m = re2.exec(l))) add(m[1], l, 2);
+      if ((m = re3.exec(l))) { add(m[1], l, 3); add(m[2], l, 3); } });
+  });
+  const freq = {};
+  all.join(" ").toLowerCase().replace(/[^a-z\- ]+/g, " ").split(/\s+/).forEach(w => { w = w.replace(/^-+|-+$/g, ""); if (w.length >= 6 && !COMMON.test(w) && /(mer|ism|ation|ity|ic|al|ous|ory|ene|ane|ose|ase|ide|ate|yl|er|or)s?$/.test(w)) freq[w] = (freq[w] || 0) + 1; });
+  Object.keys(freq).filter(w => freq[w] >= (w.length >= 10 ? 2 : w.length >= 8 ? 3 : 4) && ![...found.keys()].some(k => k.includes(w.replace(/s$/, "")))).forEach(w => add(w, all.find(l => l.toLowerCase().includes(w)) || "", freq[w]));
+  return [...found.values()].sort((a, b) => b.sc - a.sc).slice(0, 24).map(({ en, vi, df }) => ({ en, vi, df }));
+}
 function pptxToUnit(slides, fileName) {
   const U = { title: (slides[0] && slides[0].title) || fileName.replace(/\.pptx$/i, ""), rawWords: 0, V: [], F: [], O: [], T: [], KP: [], A: [] };
   const vocBlocks = [], isHdr = r => r.some(c => /english|term|word|từ|thuật ngữ|vietnam|nghĩa|meaning|việt/i.test(c));
@@ -1463,6 +1494,7 @@ function pptxToUnit(slides, fileName) {
     }
   });
   U.V = parseVocabBlocks(vocBlocks);
+  if (!U.V.length) { U.V = autoTerms(slides); U.auto = U.V.length > 0; }
   U.rawWords = Math.max(U.rawWords, 200);
   return U;
 }
@@ -1483,7 +1515,9 @@ $("pptx").onchange = async e => {
   const u = parsedUnits[0];
   $("unitWrap").hidden = false; $("bsel").hidden = false;
   $("unit").innerHTML = `<option value="0">${esc(u.title)} (${u.V.length} từ mới · ${u.F.flatMap(g => g.it).length} khung câu · ${u.T.length} bài tập)</option>`;
-  $("smsg").innerHTML = u.V.length
+  $("smsg").innerHTML = u.auto
+    ? `Bài giảng không có slide từ vựng nên hệ thống <b>gợi ý ${u.V.length} thuật ngữ</b> từ nội dung các slide (nghĩa tiếng Việt để trống). Bấm “Phân tích &amp; Đề xuất…”, điền nghĩa ngay trong danh sách, rồi lưu vào lớp.`
+    : u.V.length
     ? `Đã đọc ${u.V.length} từ mới từ PowerPoint. Bấm “Phân tích &amp; Đề xuất…”, chọn từ rồi “Lưu học liệu vào lớp”: học sinh sẽ nghe được từng từ hoặc cả bộ từ mới.`
     : `<span style="color:var(--warn,#a60)">Chưa thấy slide từ mới. Đặt tiêu đề slide là “Vocabulary”, “Key Terms” hoặc “Từ vựng”, mỗi dòng dạng <b>term – nghĩa</b> hoặc dùng bảng 3 cột English | Vietnamese | Definition.</span>`;
 };
